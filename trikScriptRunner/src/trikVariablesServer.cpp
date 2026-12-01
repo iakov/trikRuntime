@@ -35,7 +35,8 @@ void TrikVariablesServer::sendHTTPResponse(const QJsonObject &json)
 
 	// TODO: Create other way for endline constant, get rid of define
 #define NL "\r\n"
-	const auto header = QString{"HTTP/1.0 200 OK" NL
+	// NOLINTNEXTLINE(modernize-return-braced-init-list)
+	QString header = "HTTP/1.0 200 OK" NL
 					 "Connection: close" NL
 					 "Content-type: text/plain, charset=us-ascii" NL
 					 "Content-length: " + QString::number(jsonBytes.size()) + NL
