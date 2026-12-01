@@ -415,7 +415,7 @@ static void timeValFromScriptValue(const QScriptValue &object, trikKernel::TimeV
 
 ScriptEngine *ScriptEngineWorker::createScriptEngine(bool supportThreads)
 {
-	ScriptEngine *engine = new ScriptEngine();
+	auto *engine = new ScriptEngine();
 	QLOG_INFO() << "New script engine" << engine << ", thread:" << QThread::currentThread();
 
 #ifndef TRIK_NOQSCRIPT
@@ -472,9 +472,9 @@ ScriptEngine *ScriptEngineWorker::copyScriptEngine(const ScriptEngine *const ori
 	return result;
 }
 
-void ScriptEngineWorker::registerUserFunction(const QString &name, ScriptFunctionSignature function)
+void ScriptEngineWorker::registerUserFunction(QString name, ScriptFunctionSignature function)
 {
-	mAdaptedUserFunctions[name] = std::make_shared<ScriptFunctionSignature>(std::move(function));
+	mAdaptedUserFunctions[std::move(name)] = std::make_shared<ScriptFunctionSignature>(std::move(function));
 }
 
 void ScriptEngineWorker::addCustomEngineInitStep(const std::function<void(ScriptEngine *)> &step)
