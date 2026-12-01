@@ -63,9 +63,19 @@ public:
 	/// Can be safely called from other threads (to some extent. Original engine shall not simultaneously evaluate).
 	ScriptEngine *copyScriptEngine(const ScriptEngine *original);
 
+#ifndef TRIK_NOQSCRIPT
+#else
+	/// Returns the QJSEngine for the current thread, or nullptr if none.
+	static ScriptEngine *currentEngineForThread();
+
+	/// Per-thread engine storage for QJSEngine path (QJSValue has no engine() accessor).
+	static thread_local ScriptEngine *sEngineForThread;
+	QHash<Qt::HANDLE, QPointer<ScriptEngine>> mScriptEngines;
+#endif
+
 	/// Registers given C++ function as callable from script, with given name.
 	/// Can be safely called from other threads (but it shall not be called simultaneously with engine creation).
-	void registerUserFunction(QString name, ScriptFunctionSignature function);
+	void registerUserFunction(const QString &name, ScriptFunctionSignature function);
 
 	/// Helper for adding custom initialization steps when creating script engine from outside of the TrikRuntime.
 	void addCustomEngineInitStep(const std::function<void(ScriptEngine *)> &step);
