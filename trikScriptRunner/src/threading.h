@@ -73,16 +73,16 @@ public:
 	Q_INVOKABLE void reset();
 
 	/// The last error message.
-	QString errorMessage() const;
+	[[nodiscard]] QString errorMessage() const;
 
 	/// Returns true if any script threads are currently running.
-	bool hasThreads() const { return !mThreads.isEmpty(); }
+	[[nodiscard]] bool hasThreads() const { return !mThreads.isEmpty(); }
 
 	/// Designed to be called from a thread that's finished execution.
 	void threadFinished(const QString &id);
 
 	/// Returns true if the script is being evaluated in event-driven mode.
-	bool inEventDrivenMode() const;
+	[[nodiscard]] bool inEventDrivenMode() const;
 
 	/// Release thread initialization semaphore on thread initialization
 	void releaseThreadInitializationSemaphore() { mThreadInitializationSemaphore.release(1); }

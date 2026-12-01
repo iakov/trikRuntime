@@ -81,7 +81,7 @@ public:
 
 	/// Gets all method names from executive objects (brick, script, etc.) from ScriptEngineWorker
 	/// (useful when used from outside of the TrikRuntime).
-	QStringList knownMethodNames() const;
+	[[nodiscard]] QStringList knownMethodNames() const;
 
 Q_SIGNALS:
 	/// Emitted when current script execution is completed or is aborted by reset() call.
@@ -113,9 +113,9 @@ public Q_SLOTS:
 
 	/// Bridge for script callbacks: dispatches registered ScriptFunctionSignature by name.
 #ifndef TRIK_NOQSCRIPT
-	QScriptValue __trikDispatch(const QString &name, const QScriptValue &args);
+	QScriptValue trikDispatch(const QString &name, const QScriptValue &args);
 #else
-	QJSValue __trikDispatch(const QString &name, const QJSValue &args);
+	QJSValue trikDispatch(const QString &name, const QJSValue &args);
 #endif
 
 	/// Runs a command in a `current` context. Permits to run a script line by line.

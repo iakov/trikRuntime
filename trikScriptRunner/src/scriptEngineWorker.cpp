@@ -294,7 +294,7 @@ void ScriptEngineWorker::run(const QString &script, int scriptId)
 {
 	QMutexLocker locker(&mScriptStateMutex);
 	startScriptEvaluation(scriptId);
-	QMetaObject::invokeMethod(this, std::bind(&ScriptEngineWorker::doRun, this, script), Qt::QueuedConnection);
+	QMetaObject::invokeMethod(this, [this, script]() { doRun(script); }, Qt::QueuedConnection);
 }
 
 void ScriptEngineWorker::doRun(const QString &script)
@@ -316,7 +316,7 @@ void ScriptEngineWorker::runDirect(const QString &command, int scriptId)
 		stopScript();
 	}
 
-	QMetaObject::invokeMethod(this, std::bind(&ScriptEngineWorker::doRunDirect, this, command, scriptId), Qt::QueuedConnection);
+	QMetaObject::invokeMethod(this, [this, command, scriptId]() { doRunDirect(command, scriptId); }, Qt::QueuedConnection);
 }
 
 void ScriptEngineWorker::doRunDirect(const QString &command, int scriptId)
@@ -500,7 +500,7 @@ void ScriptEngineWorker::evalSystemJs(ScriptEngine *const engine)
 		engine->evaluate(QString("this.%1 = function() {\n"
 					 "  var args = [];\n"
 					 "  for (var i = 0; i < arguments.length; i++) args.push(arguments[i]);\n"
-					 "  return __trikW.__trikDispatch('%1', args);\n"
+					 "  return __trikW.trikDispatch('%1', args);\n"
 					 "};")
 				.arg(it.key()));
 	}
@@ -511,7 +511,7 @@ void ScriptEngineWorker::evalSystemJs(ScriptEngine *const engine)
 		engine->evaluate(QString("this.%1 = function() {\n"
 					 "  var args = [];\n"
 					 "  for (var i = 0; i < arguments.length; i++) args.push(arguments[i]);\n"
-					 "  return __trikW.__trikDispatch('%1', args);\n"
+					 "  return __trikW.trikDispatch('%1', args);\n"
 					 "};")
 				.arg(it.key()));
 	}
@@ -519,9 +519,9 @@ void ScriptEngineWorker::evalSystemJs(ScriptEngine *const engine)
 }
 
 #ifndef TRIK_NOQSCRIPT
-QScriptValue ScriptEngineWorker::__trikDispatch(const QString &name, const QScriptValue &argsVal)
+QScriptValue ScriptEngineWorker::trikDispatch(const QString &name, const QScriptValue &argsVal)
 #else
-QJSValue ScriptEngineWorker::__trikDispatch(const QString &name, const QJSValue &argsVal)
+QJSValue ScriptEngineWorker::trikDispatch(const QString &name, const QJSValue &argsVal)
 #endif
 {
 	auto it = mAdaptedUserFunctions.find(name);
@@ -538,7 +538,7 @@ QJSValue ScriptEngineWorker::__trikDispatch(const QString &name, const QJSValue 
 	for (int i = 0; i < len; ++i) {
 		vec.append(argsVal.property(i));
 	}
-	return (*it->get())({}, vec);
+	return (**it)({}, vec);
 }
 
 QStringList ScriptEngineWorker::knownMethodNames() const

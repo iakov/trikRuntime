@@ -45,13 +45,13 @@ public:
 	void abort();
 
 	/// @returns string id of the thread
-	QString id() const;
+	[[nodiscard]] QString id() const;
 
 	/// @returns error message or empty string if evalutation succeed
-	QString error() const;
+	[[nodiscard]] QString error() const;
 
 	/// @returns true if the script engine is evaluating a script at the moment
-	bool isEvaluating() const;
+	[[nodiscard]] bool isEvaluating() const;
 
 Q_SIGNALS:
 	/// Emitted when event loop must be stopped.

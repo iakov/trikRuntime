@@ -26,7 +26,7 @@ public:
 	/// Creates new instance of script value copying there all insufficient data from prototype.
 	/// @param prototype - object to copy.
 	/// @paragraph engine - an engine that should own new object.
-	static ScriptValue clone(const ScriptValue &prototype, ScriptEngine * engine);
+	[[nodiscard]] static ScriptValue clone(const ScriptValue &prototype, ScriptEngine * engine);
 
 	/// Copies data into target from prototype.
 	/// @param prototype - copy source.

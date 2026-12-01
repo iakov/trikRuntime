@@ -36,9 +36,7 @@ ScriptThread::ScriptThread(Threading &threading, const QString &id, ScriptEngine
 {
 }
 
-ScriptThread::~ScriptThread()
-{
-}
+ScriptThread::~ScriptThread() = default;
 
 void ScriptThread::run()
 {

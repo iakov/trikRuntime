@@ -143,7 +143,7 @@ public:
 
 	/// Gets all method names from executive objects (brick, script, etc.) from ScriptEngineWorker
 	/// (useful when used from outside of the TrikRuntime).
-	virtual QStringList knownMethodNames() const = 0;
+	[[nodiscard]] virtual QStringList knownMethodNames() const = 0;
 
 	struct Helper
 	{
@@ -155,7 +155,7 @@ public:
 
 
 	/// Get status of last direct command/script
-	virtual bool wasError() = 0;
+	[[nodiscard]] virtual bool wasError() = 0;
 
 public Q_SLOTS:
 	/// Executes given script asynchronously. If some script is already executing, it will be aborted.
