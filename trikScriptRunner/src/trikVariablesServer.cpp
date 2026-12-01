@@ -34,14 +34,11 @@ void TrikVariablesServer::sendHTTPResponse(const QJsonObject &json)
 	QByteArray jsonBytes = QJsonDocument(json).toJson();
 
 	// TODO: Create other way for endline constant, get rid of define
-#define NL "\r\n"
-	// NOLINTNEXTLINE(modernize-return-braced-init-list)
-	QString header = "HTTP/1.0 200 OK" NL
-					 "Connection: close" NL
-					 "Content-type: text/plain, charset=us-ascii" NL
-					 "Content-length: " + QString::number(jsonBytes.size()) + NL
-					 NL;
-#undef NL
+	const auto header = QStringLiteral("HTTP/1.0 200 OK\r\n"
+					 "Connection: close\r\n"
+					 "Content-type: text/plain, charset=us-ascii\r\n"
+					 "Content-length: %1\r\n"
+					 "\r\n").arg(QString::number(jsonBytes.size()));
 
 	mCurrentConnection->write(header.toLatin1());
 	mCurrentConnection->write(jsonBytes);
