@@ -26,9 +26,21 @@ jobs:
       fail-fast: false
       matrix:
         nopython: ['nopython', '']
-        qjsengine: [''] # add 'qjsengine' for CONFIG+=trik_use_qjsengine
         qt-version: ['5.15']
         gcc-version: ['13']
+        include:
+          - nopython: 'nopython'
+            qjsengine: ''
+            qt-version: '5.15'
+            gcc-version: '13'
+          - nopython: ''
+            qjsengine: ''
+            qt-version: '5.15'
+            gcc-version: '13'
+          - nopython: 'nopython'
+            qjsengine: 'qjsengine'
+            qt-version: '5.15'
+            gcc-version: '13'
 
     steps:
     
@@ -89,7 +101,7 @@ jobs:
         run: |
             qmake CONFIG+=release CONFIG+=trik_not_brick CONFIG+=${{ matrix.nopython == 'nopython' && 'trik_nopython' || '' }} \
                   CONFIG+=tests CONFIG+=ccache CONFIG+=sanitizer \
-                  CONFIG+=sanitize_undefined CONFIG+=${{ matrix.qjsengine == 'qjsengine' && 'trik_use_qjsengine' || '' }} \
+                  CONFIG+=sanitize_undefined CONFIG+=${{ matrix.qjsengine == 'qjsengine' && 'trik_noqscript' || '' }} \
                   PYTHON_VERSION=$(python3 --version | grep -o '3\.[^.]\+') PYTHON_DIR=/usr \
                   "$GITHUB_WORKSPACE/"
 
@@ -111,6 +123,9 @@ jobs:
             export PYTHONDEBUG=2
             export PYTHONMALLOC=malloc_debug
             export PYTHONFAULTHANDLER=1
-            export PYTHONDEVMODE=1 #only from 3.7, overrides PYTHONMALLOC and some other
+            export PYTHONDEVMODE=1
+            export ASAN_OPTIONS="detect_leaks=1:detect_stack_use_after_return=1:fast_unwind_on_malloc=0:halt_on_error=1"
+            export LSAN_OPTIONS="suppressions=${GITHUB_WORKSPACE}/resources/lsan.supp"
+            export UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1"
             env | sort
             make -k check TESTARGS="-platform minimal"

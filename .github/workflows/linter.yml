@@ -114,3 +114,46 @@ jobs:
           root-dir: ${{ github.workspace }}
           ignore-header-deps: true
           ignore-external-files: true
+
+  trik_noqscript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Configure git
+        run: |
+            git --version
+            git config --global core.symlinks true
+            git config --global core.autocrlf false
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          submodules: recursive
+
+      - name: Install Qt
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends \
+          make binutils binutils-gold qtdeclarative5-dev qttools5-dev-tools qtmultimedia5-dev \
+          qtbase5-private-dev libqt5serialport5-dev libqt5xml5
+
+      - name: Ccache
+        uses: hendrikmuhs/ccache-action@v1.2.20
+        with:
+          key: trik-noqscript
+
+      - name: QMake
+        run: |
+            mkdir -p build && cd build && echo "BUILD_DIR=${PWD}" >> $GITHUB_ENV
+            qmake CONFIG+=release CONFIG+=trik_not_brick \
+                  CONFIG+=ccache CONFIG+=sanitizer CONFIG+=sanitize_undefined \
+                  CONFIG+=trik_nopython CONFIG+=trik_noqscript \
+                  "$GITHUB_WORKSPACE/"
+
+      - name: Make all
+        timeout-minutes: 15
+        run: |
+            make -j $(nproc) all 2>&1 | tail -20
+        working-directory: ${{ env.BUILD_DIR }}

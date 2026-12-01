@@ -1,0 +1,103 @@
+name: QJSEngine builds
+on:
+  push:
+    branches: [ '**' ]
+  pull_request:
+    branches: [ '**' ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qjsengine:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - qt-version: '5.15.2'
+            qt-arch: 'gcc_64'
+            qt-archives: 'qtbase qtdeclarative qtmultimedia qtsvg qttools qtserialport qtimageformats icu qtwayland qtquickcontrols2'
+            qt-modules: ''
+            qt-nopython: ''
+          - qt-version: '6.7.0'
+            qt-arch: 'linux_gcc_64'
+            qt-archives: 'qtbase qtdeclarative qtsvg qttools icu qtwayland'
+            qt-modules: 'qt5compat qtmultimedia qtserialport qtimageformats'
+            qt-nopython: 'trik_nopython'
+          - qt-version: '6.10.0'
+            qt-arch: 'linux_gcc_64'
+            qt-archives: 'qtbase qtdeclarative qtsvg qttools icu qtwayland'
+            qt-modules: 'qt5compat qtmultimedia qtserialport qtimageformats'
+            qt-nopython: 'trik_nopython'
+
+    steps:
+      - name: Configure git
+        run: |
+            git config --global core.symlinks true
+            git config --global core.autocrlf false
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          submodules: recursive
+
+      - name: Install Qt ${{ matrix.qt-version }}
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ matrix.qt-version }}
+          arch: ${{ matrix.qt-arch }}
+          archives: ${{ matrix.qt-archives }}
+          modules: ${{ matrix.qt-modules }}
+          set-default-qt: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install system deps
+        run: |
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends \
+              binutils binutils-gold libgl1-mesa-dev libglu1-mesa-dev \
+              python3-dev ccache rsync
+
+      - name: Ccache
+        uses: hendrikmuhs/ccache-action@v1.2.20
+        with:
+          key: qjsengine-${{ matrix.qt-version }}
+
+      - name: Check tools
+        run: |
+            set -xueo pipefail
+            qmake --version && qmake -query
+            python3 --version
+            ccache --version
+
+      - name: QMake
+        run: |
+            mkdir -p build && cd build && echo "BUILD_DIR=${PWD}" >> $GITHUB_ENV
+            qmake CONFIG+=release CONFIG+=trik_not_brick \
+                  CONFIG+=${{ matrix.qt-nopython }} CONFIG+=tests CONFIG+=ccache CONFIG+=trik_noqscript \
+                  PYTHON_VERSION=$(python3 --version | grep -o '3\.[^.]\+') \
+                  PYTHON_DIR=$(python3 -c "import sys; from pathlib import Path; print(Path(sys.executable).parent.parent)") \
+                  "$GITHUB_WORKSPACE/"
+
+      - name: Make all
+        timeout-minutes: 30
+        run: |
+            make -j $(nproc) qmake_all
+            make -j $(nproc) all
+        working-directory: ${{ env.BUILD_DIR }}
+
+      - name: Unit tests
+        timeout-minutes: 10
+        run: |
+            make -k check TESTARGS="-platform minimal"
+        working-directory: ${{ env.BUILD_DIR }}
