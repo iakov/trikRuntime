@@ -53,7 +53,7 @@ public:
 	/// Not applicable for compiled C++ programs.
 	void addCustomEngineInitStep(const std::function<void(ScriptEngine *)> &step) override;
 
-	QStringList knownMethodNames() const override;
+	[[nodiscard]] QStringList knownMethodNames() const override;
 
 	bool wasError() override { return mHadError; }
 

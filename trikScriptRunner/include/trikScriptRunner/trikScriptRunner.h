@@ -60,10 +60,10 @@ public:
 	bool wasError() override;
 
 	/// Create completion list for interpreted language
-	QStringList knownMethodNamesFor(ScriptType t);
+	[[nodiscard]] QStringList knownMethodNamesFor(ScriptType t);
 
 	/// See corresponding TrikScriptRunnerInterface method
-	QStringList knownMethodNames() const override;
+	[[nodiscard]] QStringList knownMethodNames() const override;
 	/// Execute script with a corresponding engine of specified type
 	void run(const QString &script, ScriptType stype, const QString &fileName = "");
 Q_SIGNALS:

@@ -49,7 +49,7 @@ public:
 	void registerUserFunction(const QString &name, ScriptFunctionSignature function) override;
 	void addCustomEngineInitStep(const std::function<void (ScriptEngine *)> &step) override;
 
-	QStringList knownMethodNames() const override;
+	[[nodiscard]] QStringList knownMethodNames() const override;
 
 	bool wasError() override { return false; }
 
