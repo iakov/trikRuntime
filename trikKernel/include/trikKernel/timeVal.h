@@ -34,14 +34,14 @@ public:
 	}
 
 	/// Returns packed data that shifted to the left on mShift bits.
-	uint32_t packedUInt32() const;
+	[[nodiscard]] uint32_t packedUInt32() const;
 
 	/// Creates TimeVal using packed data.
 	/// It needs for hiding one argument constructor of TimeVal from packed data.
-	static TimeVal fromPackedUInt32(uint32_t packedTime);
+	[[nodiscard]] static TimeVal fromPackedUInt32(uint32_t packedTime);
 
 	/// Counts time interval between two packed data of time
-	static int timeInterval(int packedTimeLeft, int packedTimeRight);
+	[[nodiscard]] static int timeInterval(int packedTimeLeft, int packedTimeRight);
 
 	#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 	friend struct QtMetaTypePrivate::QMetaTypeFunctionHelper<TimeVal>;

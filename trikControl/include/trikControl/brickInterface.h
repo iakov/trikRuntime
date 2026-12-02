@@ -61,7 +61,7 @@ public:
 	virtual void reset() = 0;
 
 	/// Returns version of system configuration file.
-	virtual QString configVersion() const = 0;
+	[[nodiscard]] virtual QString configVersion() const = 0;
 
 public Q_SLOTS:
 	/// Configures given device on given port. Port must be listed in model-config.xml, device shall be listed
@@ -121,16 +121,16 @@ public:
 	Q_INVOKABLE virtual trikControl::SensorInterface *sensor(const QString &port) = 0;
 
 	/// Retruns list of ports for motors of a given type.
-	Q_INVOKABLE virtual QStringList motorPorts(MotorInterface::Type type) const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual QStringList motorPorts(MotorInterface::Type type) const = 0;
 
 	/// Returns list of PWM signal capture device ports.
-	Q_INVOKABLE virtual QStringList pwmCapturePorts() const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual QStringList pwmCapturePorts() const = 0;
 
 	/// Returns list of ports for sensors of a given type.
-	Q_INVOKABLE virtual QStringList sensorPorts(SensorInterface::Type type) const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual QStringList sensorPorts(SensorInterface::Type type) const = 0;
 
 	/// Returns list of encoder ports
-	Q_INVOKABLE virtual QStringList encoderPorts() const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual QStringList encoderPorts() const = 0;
 
 	/// Returns on-board accelerometer.
 	Q_INVOKABLE virtual trikControl::VectorSensorInterface *accelerometer() = 0;
@@ -161,7 +161,7 @@ public:
 	/// Returns QVector<uint8_t> with image using camera on given port (video1 or video2).
 	// TODO: The default parameter is part of the public API. Consider backward compatibility
 	// NOLINTNEXTLINE(google-default-arguments)
-	Q_INVOKABLE virtual QVector<uint8_t> getStillImage(const QString &port = "video2") = 0;
+	Q_INVOKABLE [[nodiscard]] virtual QVector<uint8_t> getStillImage(const QString &port = "video2") = 0;
 
 	/// Returns high-level sound detector sensor using microphones.
 	Q_INVOKABLE virtual trikControl::SoundSensorInterface *soundSensor(const QString &port) = 0;

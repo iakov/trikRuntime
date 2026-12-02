@@ -41,7 +41,7 @@ public:
 	~TrikServer() override;
 
 	/// Returns number of connections currently opened.
-	int activeConnections() const;
+	[[nodiscard]] int activeConnections() const;
 
 	/// Starts listening given port on all network interfaces.
 	/// returns true on successful start
@@ -72,12 +72,12 @@ protected:
 
 	/// Searches connection to given IP and port in a list of all open connections. Note that if connection is added
 	/// by startConnection() call but not finished to open yet, it will not be found.
-	Connection *connection(const QHostAddress &ip, int port) const;
+	[[nodiscard]] Connection *connection(const QHostAddress &ip, int port) const;
 
 	/// Searches connection to given IP and any port in a list of all open connections. Will return arbitrary matching
 	/// connection if there are more than one connection with this IP. Note that if connection is added
 	/// by startConnection() call but not finished to open yet, it will not be found.
-	Connection *connection(const QHostAddress &ip) const;
+	[[nodiscard]] Connection *connection(const QHostAddress &ip) const;
 
 private Q_SLOTS:
 	/// Called when connection thread finishes.

@@ -78,7 +78,7 @@ GyroSensor::~GyroSensor()
 	mWorkerThread.wait();
 }
 
-void GyroSensor::readModelName(QString modelNameFile)
+void GyroSensor::readModelName(const QString &modelNameFile)
 {
 	QString usedModelName = QString::fromUtf8(L3GD20_GYRO_NAME);
 
@@ -152,7 +152,7 @@ void GyroSensor::setCalibrationValues(const QVector<int> &values)
 
 	QLOG_INFO() << "Gyro bias(raw): " << mBias;
 
-	QVector3D acc(values[3], values[4], values[5]);
+	QVector3D acc(static_cast<float>(values[3]), static_cast<float>(values[4]), static_cast<float>(values[5]));
 	acc.normalize();
 	QLOG_INFO() << "Calibrated accelerometer: " << acc;
 
@@ -160,7 +160,7 @@ void GyroSensor::setCalibrationValues(const QVector<int> &values)
 	QVector3D delta = gravity - acc;
 
 	mAxesSwapped = (delta.length() < 0.2f);
-	float dot = QVector3D::dotProduct(acc, gravity);
+	const auto dot = static_cast<float>(QVector3D::dotProduct(acc, gravity));
 	QVector3D cross = QVector3D::crossProduct(acc, gravity);
 
 	mQ = QQuaternion::fromAxisAndAngle(cross, std::acos(dot) * 180 / PI);
@@ -176,7 +176,7 @@ void GyroSensor::countTilt(const QVector<int> &gyroData, trikKernel::TimeVal t)
 {
 	mRawData = getCorrectGyroValues(gyroData);
 	mRawData.resize(4);
-	mRawData[3] = t.packedUInt32();
+	mRawData[3] = static_cast<int>(t.packedUInt32());
 
 	static bool timeInited = false;
 	if (!timeInited) {
@@ -184,12 +184,12 @@ void GyroSensor::countTilt(const QVector<int> &gyroData, trikKernel::TimeVal t)
 		mLastUpdate = t;
 	} else {
 
-		const auto r0 = (mRawData[0] * (1 << GYRO_ARITHM_PRECISION) - mBias[0]) * GYRO_250DPS;
-		const auto r1 = (mRawData[1] * (1 << GYRO_ARITHM_PRECISION) - mBias[1]) * GYRO_250DPS;
-		const auto r2 = (mRawData[2] * (1 << GYRO_ARITHM_PRECISION) - mBias[2]) * GYRO_250DPS;
+		const auto r0 = (static_cast<float>(mRawData[0] * (1 << GYRO_ARITHM_PRECISION) - mBias[0])) * GYRO_250DPS;
+		const auto r1 = (static_cast<float>(mRawData[1] * (1 << GYRO_ARITHM_PRECISION) - mBias[1])) * GYRO_250DPS;
+		const auto r2 = (static_cast<float>(mRawData[2] * (1 << GYRO_ARITHM_PRECISION) - mBias[2])) * GYRO_250DPS;
 
 		constexpr auto deltaConst = PI / 180 / 1000 / 1000000 / 2;
-		const auto dt = (t - mLastUpdate) * deltaConst;
+		const auto dt = static_cast<float>(t - mLastUpdate) * deltaConst;
 
 		auto x = r0 * dt;
 		auto y = r1 * dt;
@@ -221,14 +221,14 @@ void GyroSensor::countTilt(const QVector<int> &gyroData, trikKernel::TimeVal t)
 
 		QWriteLocker locker(&mResultLock);
 		mResult.resize(7);
-		mResult[0] = r0;
-		mResult[1] = r1;
-		mResult[2] = r2;
-		mResult[3] = t.packedUInt32();
+		mResult[0] = static_cast<int>(r0);
+		mResult[1] = static_cast<int>(r1);
+		mResult[2] = static_cast<int>(r2);
+		mResult[3] = static_cast<int>(t.packedUInt32());
 
-		mResult[4] = euler.x();
-		mResult[5] = euler.z();
-		mResult[6] = -euler.y();
+		mResult[4] = static_cast<int>(euler.x());
+		mResult[5] = static_cast<int>(euler.z());
+		mResult[6] = static_cast<int>(-euler.y());
 		locker.unlock();
 
 		Q_EMIT newData(mResult, t);

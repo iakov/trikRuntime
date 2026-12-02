@@ -30,7 +30,7 @@ class TRIKCONTROL_EXPORT EventDeviceInterface : public QObject, public DeviceInt
 
 public Q_SLOTS:
 	/// Returns object that allows to selectively subscribe only to event with given code.
-	virtual EventInterface *onEvent(int eventType) = 0;
+	[[nodiscard]] virtual EventInterface *onEvent(int eventType) = 0;
 
 Q_SIGNALS:
 	/// Emitted when there is new event in an event file.

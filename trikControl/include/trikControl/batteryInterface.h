@@ -28,10 +28,10 @@ class TRIKCONTROL_EXPORT BatteryInterface : public QObject, public DeviceInterfa
 	Q_OBJECT
 public Q_SLOTS:
 	/// Returns current battery voltage in volts.
-	virtual float readVoltage() = 0;
+	[[nodiscard]] virtual float readVoltage() = 0;
 
 	/// Returns current raw reading of battery.
-	virtual float readRawDataVoltage() = 0;
+	[[nodiscard]] virtual float readRawDataVoltage() = 0;
 };
 
 }

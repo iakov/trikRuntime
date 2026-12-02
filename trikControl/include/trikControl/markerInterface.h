@@ -37,7 +37,7 @@ public Q_SLOTS:
 	virtual void up() = 0;
 
 	/// Returns true if marker is currently active or false if not.
-	virtual bool isDown() const = 0;
+	[[nodiscard]] virtual bool isDown() const = 0;
 
 	/// Calls down() with black color if \a isDown is true or up() otherwise.
 	virtual void setDown(bool isDown) = 0;

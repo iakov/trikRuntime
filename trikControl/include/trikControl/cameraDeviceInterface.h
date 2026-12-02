@@ -27,15 +27,15 @@ class TRIKCONTROL_EXPORT CameraDeviceInterface : public DeviceInterface
 public:
 
 	/// Get photo as a vector of uint8t in RGB 888 format
-	virtual QVector<uint8_t> getPhoto() = 0;
+	[[nodiscard]] virtual QVector<uint8_t> getPhoto() = 0;
 
-	Status status() const override = 0;
+	[[nodiscard]] Status status() const override = 0;
 
 	~CameraDeviceInterface() override = default;
 
 	/// Convert QImage to QVector of uint8_t in RGB 888 format
 	/// @param imgOrig - converting this QImage to QVector
-	static QVector<uint8_t> qImageToQVector(const QImage &imgOrig);
+	[[nodiscard]] static QVector<uint8_t> qImageToQVector(const QImage &imgOrig);
 };
 
 }

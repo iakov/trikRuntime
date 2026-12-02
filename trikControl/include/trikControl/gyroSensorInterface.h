@@ -47,13 +47,13 @@ public:
 	/// Returns vector with calibration values, which consists of 6 elements:
 	/// 0-2 -- gyroscope bias, 3-5 -- average accelerometer values.
 	/// Updated values is available only after calibration is done.
-	Q_INVOKABLE virtual QVector<int> getCalibrationValues() = 0;
+	Q_INVOKABLE [[nodiscard]] virtual QVector<int> getCalibrationValues() = 0;
 
 	/// Checks if bias is counted or not.
-	Q_INVOKABLE virtual bool isCalibrated() const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual bool isCalibrated() const = 0;
 
 	/// Returns current raw reading of a sensor.
-	Q_INVOKABLE virtual QVector<int> readRawData() const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual QVector<int> readRawData() const = 0;
 };
 
 }

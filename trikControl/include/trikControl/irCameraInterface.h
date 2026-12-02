@@ -40,14 +40,14 @@ public Q_SLOTS:
 
 public:
 	/// Gets photo as a vector of uint8_t in Grayscale8 format.
-	Q_INVOKABLE virtual QVector<int32_t> getImage() const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual QVector<int32_t> getImage() const = 0;
 
 	/// Returns average value in given cell of a grid.
 	/// @param[in] m row number
 	/// @param[in] n column number
-	Q_INVOKABLE virtual int readSensor(int m, int n) const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual int readSensor(int m, int n) const = 0;
 
-	Q_INVOKABLE Status status() const override = 0;
+	Q_INVOKABLE [[nodiscard]] Status status() const override = 0;
 
 Q_SIGNALS:
 	/// Emitted when new image is ready.

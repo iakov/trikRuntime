@@ -44,16 +44,16 @@ void AudioSynthDevice::start(int hzFreq)
 	mHzFreq = hzFreq;
 
 	mOmega = mHzFreq * M_PI / mSampleRate;
-	mY1 = -std::sin(mOmega) * M;
-	mY2 = -std::sin(2 * mOmega) * M;
-	mB = 2.0 * cos(mOmega) * M;
+	mY1 = static_cast<long long>(-std::sin(mOmega) * M);
+	mY2 = static_cast<long long>(-std::sin(2 * mOmega) * M);
+	mB = static_cast<long long>(2.0 * cos(mOmega) * M);
 
 	if (mBuffered) {
-		const qint64 length = (mSampleRate * (mSampleSize / 8));
+		const auto length = static_cast<int>(mSampleRate * (mSampleSize / 8));
 		mBuffer.resize(length);
 		generate(mBuffer.data(), length);
 	}
-	Q_EMIT readyRead();
+	emit readyRead();
 }
 
 void AudioSynthDevice::stop()
@@ -86,10 +86,10 @@ int AudioSynthDevice::generate(char *data, int length)
 		mY1 = mB * mY2 / M - y0;
 
 		if (mSampleSize == 8) {
-			const qint8 val = static_cast<qint8>(y0 * AMPLITUDE / M);
+			const auto val = static_cast<qint8>(y0 * AMPLITUDE / M);
 			*static_cast<qint8*>(static_cast<void*>(ptr)) = val;
 		} else if(mSampleSize == 16) {
-			const qint16 val = static_cast<qint16>(y0 * AMPLITUDE / M);
+			const auto val = static_cast<qint16>(y0 * AMPLITUDE / M);
 			*static_cast<qint16*>(static_cast<void*>(ptr)) = val;
 		}
 
@@ -104,7 +104,7 @@ qint64 AudioSynthDevice::readData(char *data, qint64 len)
 	if (mBuffered) {
 		qint64 total = 0;
 		while (len - total > 0) {
-			const qint64 chunk = qMin((mBuffer.size() - mPos), len - total);
+			const auto chunk = static_cast<int>(qMin(static_cast<qint64>(mBuffer.size() - mPos), len - total));
 			memcpy(data + total, mBuffer.constData() + mPos, chunk);
 			mPos = (mPos + chunk) % mBuffer.size();
 			total += chunk;
@@ -112,7 +112,7 @@ qint64 AudioSynthDevice::readData(char *data, qint64 len)
 
 		return total;
 	} else {
-		return generate(data, len);
+		return static_cast<qint64>(generate(data, static_cast<int>(len)));
 	}
 }
 

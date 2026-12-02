@@ -34,10 +34,10 @@ public:
 	};
 
 	/// Returns minimal value of control accepted by a motor (-90..90, 0..100, for example).
-	virtual int minControl() const = 0;
+	[[nodiscard]] virtual int minControl() const = 0;
 
 	/// Returns maximal value of control accepted by a motor (-90..90, 0..100, for example).
-	virtual int maxControl() const = 0;
+	[[nodiscard]] virtual int maxControl() const = 0;
 
 public Q_SLOTS:
 	/// Sets current motor power to specified value, 0 to stop motor.
@@ -47,7 +47,7 @@ public Q_SLOTS:
 	virtual void setPower(int power, bool constrain = true) = 0;
 
 	/// Returns currently set power of a motor.
-	virtual int power() const = 0;
+	[[nodiscard]] virtual int power() const = 0;
 
 	/// Turns off motor. This is not the same as setPower(0), because setPower can
 	/// leave motor on in a break mode, and this method will turn motor off.

@@ -34,16 +34,16 @@ class TRIKNETWORK_EXPORT MailboxInterface : public QObject
 
 public:
 	/// Returns true if at least one opened mailbox connection presents at the moment.
-	virtual bool isConnected() const = 0;
+	[[nodiscard]] virtual bool isConnected() const = 0;
 
 	/// Returns IP of a leader robot, or empty QHostAddress if we are not connected.
-	virtual QString serverIp() const = 0;
+	[[nodiscard]] virtual QString serverIp() const = 0;
 
 	/// Returns our IP address, or empty QHostAddress if we are not connected.
-	virtual QString myIp() const = 0;
+	[[nodiscard]] virtual QString myIp() const = 0;
 
 	/// Returns true if mailbox is enabled in current configuration.
-	virtual bool isEnabled() = 0;
+	[[nodiscard]] virtual bool isEnabled() = 0;
 
 	/// Receives and returns one incoming message. If there is already a message in a queue, returns immediately,
 	/// otherwise blocks until a message is received. Note that if receive() and handler for newMessage() is used
@@ -52,10 +52,10 @@ public:
 	virtual QString receive(bool wait = true) = 0;
 
 	/// Returns hull number of this robot.
-	virtual int myHullNumber() const = 0;
+	[[nodiscard]] virtual int myHullNumber() const = 0;
 
 	/// Returns true if there are incoming messages. Returns immediately.
-	virtual bool hasMessages() = 0;
+	[[nodiscard]] virtual bool hasMessages() = 0;
 
 
 public Q_SLOTS:

@@ -65,7 +65,7 @@ public:
 	}
 
 	/// Returns current status of the device.
-	virtual Status status() const = 0;
+	[[nodiscard]] virtual Status status() const = 0;
 };
 
 }

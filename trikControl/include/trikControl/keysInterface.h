@@ -32,13 +32,13 @@ public Q_SLOTS:
 	virtual void reset() = 0;
 
 	/// Returns true if button with given code was pressed, and clears "pressed" state for that button.
-	virtual bool wasPressed(int code) = 0;
+	[[nodiscard]] virtual bool wasPressed(int code) = 0;
 
 	/// Returns true if button with given code is pressed at the moment.
-	virtual bool isPressed(int code) = 0;
+	[[nodiscard]] virtual bool isPressed(int code) = 0;
 
 	/// Returns a code of a pressed button.
-	virtual int buttonCode(bool wait = true) = 0;
+	[[nodiscard]] virtual int buttonCode(bool wait = true) = 0;
 
 Q_SIGNALS:
 	/// Triggered when button state changed (pressed or released).

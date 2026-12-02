@@ -1,0 +1,297 @@
+[
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/jpegEncoderSensor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/jpegEncoderSensor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/graphicsWidget.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/graphicsWidget.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/pwmCapture.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/pwmCapture.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/irCameraWorker.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/irCameraWorker.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/tonePlayer.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/tonePlayer.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/moduleLoader.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/moduleLoader.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/keysWorker.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/keysWorker.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/mspUsbCommunicator.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/mspUsbCommunicator.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/mspBusAutoDetector.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/mspBusAutoDetector.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/brickInterface.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/brickInterface.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/utilities.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/utilities.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/lidar.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/lidar.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/abstractVirtualSensorWorker.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/abstractVirtualSensorWorker.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/vectorSensor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/vectorSensor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/translation.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/translation.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/brick.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/brick.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/mspI2cCommunicator.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/mspI2cCommunicator.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/analogSensor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/analogSensor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/guiWorker.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/guiWorker.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/event.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/event.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/eventDevice.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/eventDevice.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/i2cDevice.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/i2cDevice.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/deviceState.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/deviceState.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/dspSensorBase.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/dspSensorBase.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/fifoworker.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/fifoworker.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/display.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/display.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/irCamera.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/irCamera.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/videoSensorManager.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/videoSensorManager.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/keys.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/keys.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/battery.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/battery.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/imitationCameraImplementation.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/imitationCameraImplementation.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/encoder.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/encoder.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/soundSensor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/soundSensor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/eventDeviceWorker.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/eventDeviceWorker.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/dspFramePipeline.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/dspFramePipeline.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/eventCode.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/eventCode.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/fifo.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/fifo.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/objectSensor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/objectSensor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/lidarWorker.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/lidarWorker.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/powerMotor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/powerMotor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/gamepad.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/gamepad.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/audioSynthDevice.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/audioSynthDevice.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/brickFactory.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/brickFactory.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/digitalSensor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/digitalSensor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/qtCameraImplementation.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/qtCameraImplementation.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/lineSensor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/lineSensor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/gyroSensor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/gyroSensor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/v4l2CameraImplementation.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/v4l2CameraImplementation.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/cameraDeviceInterface.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/cameraDeviceInterface.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/cameraDevice.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/cameraDevice.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/led.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/led.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/servoMotor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/servoMotor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/datafilter.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/datafilter.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/rangeSensorWorker.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/rangeSensorWorker.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/rangeSensor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/rangeSensor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/soundSensorWorker.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/soundSensorWorker.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/colorSensor.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/colorSensor.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/scriptFactory.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/scriptFactory.cpp"
+  },
+  {
+    "directory": "/home/me/trik/runtime",
+    "command": "cc -std=c++17 -c -fsyntax-only -I. -ItrikControl/include -ItrikControl/src -ItrikKernel/include -ItrikHal/include -ItrikDsp/include -DQT_MULTIMEDIA_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtMultimedia -I/usr/include/x86_64-linux-gnu/qt5 -DQT_NETWORK_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -DQT_GUI_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtGui -DQT_CORE_LIB -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/python3.14 -I/usr/include/python3.14  -fno-strict-overflow -Wsign-compare  -DNDEBUG -g -O2 -Wall trikControl/src/cameraManager.cpp",
+    "file": "/home/me/trik/runtime/trikControl/src/cameraManager.cpp"
+  }
+]

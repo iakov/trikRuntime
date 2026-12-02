@@ -35,17 +35,17 @@ public:
 	};
 
 	/// Gets minimal possible value for sensor reading received by read() slot.
-	virtual int minValue() const = 0;
+	[[nodiscard]] virtual int minValue() const = 0;
 
 	/// Gets maximal possible value for sensor reading received by read() slot.
-	virtual int maxValue() const = 0;
+	[[nodiscard]] virtual int maxValue() const = 0;
 
 public Q_SLOTS:
 	/// Returns current reading of a sensor.
-	virtual int read() = 0;
+	[[nodiscard]] virtual int read() = 0;
 
 	/// Returns current raw reading of a sensor.
-	virtual int readRawData() = 0;
+	[[nodiscard]] virtual int readRawData() = 0;
 };
 
 }

@@ -43,16 +43,16 @@ public:
 	explicit MailboxServer(quint16 port);
 
 	/// Returns true if at least one opened mailbox connection presents at the moment.
-	bool isConnected();
+	[[nodiscard]] bool isConnected();
 
 	/// Returns hull number of this robot.
-	int hullNumber() const;
+	[[nodiscard]] int hullNumber() const;
 
 	/// Returns IP of leader robot to which we connected last.
-	QHostAddress serverIp();
+	[[nodiscard]] QHostAddress serverIp();
 
 	/// Returns our own IP address or empty QHostAddress if we have none.
-	QHostAddress myIp() const;
+	[[nodiscard]] QHostAddress myIp() const;
 
 	/// Tries to update our own IP address.
 	void renewIp();
@@ -76,13 +76,13 @@ public:
 	Q_INVOKABLE void send(const QString &message);
 
 	/// Returns true if there are incoming messages.
-	Q_INVOKABLE bool hasMessages();
+	Q_INVOKABLE [[nodiscard]] bool hasMessages();
 
 	/// Returns one incoming message or empty string if there are none.
-	Q_INVOKABLE QString receive();
+	Q_INVOKABLE [[nodiscard]] QString receive();
 
 	/// Returns true iff the server was started and is listening.
-	bool hasServer() const;
+	[[nodiscard]] bool hasServer() const;
 
 	/// Sets hull number of this robot and connects to robot by IP and port.
 	Q_INVOKABLE void joinNetwork(const QString &ip = "", int port = -1, int hullNumber = -1);

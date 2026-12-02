@@ -36,7 +36,7 @@ Q_SIGNALS:
 
 public Q_SLOTS:
 	/// Returns current raw reading of a sensor.
-	virtual QVector<int> read() const = 0;
+	[[nodiscard]] virtual QVector<int> read() const = 0;
 };
 
 }

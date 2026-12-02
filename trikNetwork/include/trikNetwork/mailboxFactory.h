@@ -31,13 +31,13 @@ public:
 	/// Method that creates mailbox object.
 	/// Transfers ownership over MailboxInterface object to caller.
 	/// @param port - TCP port of mailbox server.
-	static MailboxInterface *create(int port);
+	[[nodiscard]] static MailboxInterface *create(int port);
 
 	/// Method that creates mailbox object.
 	/// Transfers ownership over MailboxInterface object to caller.
 	/// @param configurer - configurer object that contains preparsed XML config. If configuration is incorrect,
 	///        uninitialized mailbox object will be returned.
-	static MailboxInterface *create(const trikKernel::Configurer &configurer);
+	[[nodiscard]] static MailboxInterface *create(const trikKernel::Configurer &configurer);
 };
 
 }

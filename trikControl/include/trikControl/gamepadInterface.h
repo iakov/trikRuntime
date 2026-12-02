@@ -32,30 +32,30 @@ public Q_SLOTS:
 public:
 	/// Returns true, if given pad button is pressed, and clears "pressed" state for that button.
 	/// Buttons have indexes from 1 to 5.
-	Q_INVOKABLE virtual bool buttonWasPressed(int buttonNumber) = 0;
+	Q_INVOKABLE [[nodiscard]] virtual bool buttonWasPressed(int buttonNumber) = 0;
 
 	/// Returns true, if given pad button is pressed now. Buttons have indexes from 1 to 5.
-	Q_INVOKABLE virtual bool buttonIsPressed(int buttonNumber) = 0;
+	Q_INVOKABLE [[nodiscard]] virtual bool buttonIsPressed(int buttonNumber) = 0;
 
 	/// Returns current state of the pad, true if pressed.
-	Q_INVOKABLE virtual bool isPadPressed(int pad) const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual bool isPadPressed(int pad) const = 0;
 
 	/// Returns current X coordinate of given pad or -1 if this pad is not pressed.
-	Q_INVOKABLE virtual int padX(int pad) const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual int padX(int pad) const = 0;
 
 	/// Returns current Y coordinate of given pad or -1 if this pad is not pressed.
-	Q_INVOKABLE virtual int padY(int pad) const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual int padY(int pad) const = 0;
 
 	/// Returns current tilt angle of Android device when "wheel" is turned on.
-	Q_INVOKABLE virtual int wheel() const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual int wheel() const = 0;
 
 	/// Returns true if a gamepad is currently connected to a robot.
-	Q_INVOKABLE virtual bool isConnected() const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual bool isConnected() const = 0;
 
 	/// Disconnects a gamepad.
 	/// Emits `disconnected` signal and then resets button state if a gamepad was connected to a robot.
 	/// Returns true if a gamepad was connected
-	Q_INVOKABLE virtual bool disconnect() = 0;
+	Q_INVOKABLE [[nodiscard]] virtual bool disconnect() = 0;
 
 
 Q_SIGNALS:

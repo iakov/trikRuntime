@@ -29,10 +29,10 @@ class TRIKCONTROL_EXPORT EncoderInterface : public QObject, public DeviceInterfa
 
 public Q_SLOTS:
 	/// Returns current encoder reading (in degrees).
-	virtual int read() = 0;
+	[[nodiscard]] virtual int read() = 0;
 
 	/// Returns current raw reading of encoder.
-	virtual int readRawData() = 0;
+	[[nodiscard]] virtual int readRawData() = 0;
 
 	/// Resets encoder by setting current reading to 0.
 	virtual void reset() = 0;

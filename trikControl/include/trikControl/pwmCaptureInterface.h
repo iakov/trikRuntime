@@ -30,20 +30,20 @@ class TRIKCONTROL_EXPORT PwmCaptureInterface : public QObject, public DeviceInte
 
 public:
 	/// Gets minimal possible value for PWM capture reading received by duty() slot.
-	virtual long minValue() const = 0;
+	[[nodiscard]] virtual long minValue() const = 0;
 
 	/// Gets maximal possible value for PWM capture reading received by duty() slot.
-	virtual long maxValue() const = 0;
+	[[nodiscard]] virtual long maxValue() const = 0;
 
 public Q_SLOTS:
 	/// Returns three readings of PWM signal frequency.
-	virtual QVector<int> frequency() = 0;
+	[[nodiscard]] virtual QVector<int> frequency() = 0;
 
 	/// Returns scaled PWM signal duty.
-	virtual long duty() = 0;
+	[[nodiscard]] virtual long duty() = 0;
 
 	/// Returns raw PWM signal duty.
-	virtual long dutyRaw() = 0;
+	[[nodiscard]] virtual long dutyRaw() = 0;
 };
 
 }

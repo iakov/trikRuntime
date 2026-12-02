@@ -44,7 +44,7 @@ public Q_SLOTS:
 	virtual void volume(int volCoeff) = 0;
 
 	/// Returns angle and volume for both channels
-	virtual QVector<int> read() = 0;
+	[[nodiscard]] virtual QVector<int> read() = 0;
 
 	/// Stops detection until init() will be called again.
 	virtual void stop() = 0;

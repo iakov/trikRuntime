@@ -29,14 +29,14 @@ class TRIKCONTROL_EXPORT FifoInterface : public QObject, public DeviceInterface
 
 public:
 	/// Reads line from this FIFO file, returning all available data as string.
-	Q_INVOKABLE virtual QString read() = 0;
+	Q_INVOKABLE [[nodiscard]] virtual QString read() = 0;
 	/// Reads data from this FIFO file, returning all available data as string.
-	Q_INVOKABLE virtual QVector<uint8_t> readRaw() = 0;
+	Q_INVOKABLE [[nodiscard]] virtual QVector<uint8_t> readRaw() = 0;
 
 	/// Returns true if FIFO has new line in it.
-	Q_INVOKABLE virtual bool hasLine() const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual bool hasLine() const = 0;
 	/// Returns true if FIFO has new bytes in it.
-	Q_INVOKABLE virtual bool hasData() const = 0;
+	Q_INVOKABLE [[nodiscard]] virtual bool hasData() const = 0;
 
 Q_SIGNALS:
 	/// Emitted once per each text line that arrives to FIFO.

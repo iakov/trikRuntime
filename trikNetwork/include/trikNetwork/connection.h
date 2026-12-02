@@ -58,19 +58,19 @@ public:
 	explicit Connection(Protocol connectionProtocol, Heartbeat useHeartbeat);
 
 	/// Returns true if socket is opened or false otherwise.
-	bool isConnected() const;
+	[[nodiscard]] bool isConnected() const;
 
 	/// Checks if socket is valid or not
 	/// Attention!!! Hot fix for NTI contest. There are a lot of incorrect interaction between threads,
 	/// this dirty fix checks that current connection exists. For example, sometimes thread and connection
 	/// are added/deleted to mConnections in TrikServer, but actually they are not added/deleted.
-	bool isValid() const;
+	[[nodiscard]] bool isValid() const;
 
 	/// Returns peer address of a connection, if it is valid, or QHostAddress() if connection is not established yet.
-	QHostAddress peerAddress() const;
+	[[nodiscard]] QHostAddress peerAddress() const;
 
 	/// Returns peer port of a connection, if it is valid, or -1 if connection is not established yet.
-	int peerPort() const;
+	[[nodiscard]] int peerPort() const;
 
 	/// Creates socket and initializes incoming connection, shall be called when Connection is already in its own
 	/// thread.
@@ -84,16 +84,16 @@ public:
 	void preinitConnection(const QHostAddress& ip, int port);
 
 	/// Ip getter
-	QHostAddress getIp() const;
+	[[nodiscard]] QHostAddress getIp() const;
 
 	/// Port getter
-	int getPort() const;
+	[[nodiscard]] int getPort() const;
 
 	/// It is used to set flag for determine the situation when connection->thread() is running, but the connection is invalid
 	void setIsStarted(bool flag);
 
 	/// It is used to get flag for determine the situation when connection->thread() is running, but the connection is invalid
-	bool getIsStarted() const;
+	[[nodiscard]] bool getIsStarted() const;
 Q_SIGNALS:
 	/// Emitted after connection becomes closed.
 	void disconnected(trikNetwork::Connection *self);
