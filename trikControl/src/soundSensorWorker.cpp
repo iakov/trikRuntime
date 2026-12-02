@@ -51,7 +51,13 @@ QVector<int> SoundSensorWorker::read()
 
 void SoundSensorWorker::onNewData(const QString &dataLine)
 {
-	const QStringList parsedLine = dataLine.split(" ", Qt::SkipEmptyParts);
+	const QStringList parsedLine = dataLine.split(" "
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+		, QString::SkipEmptyParts
+#else
+		, Qt::SkipEmptyParts
+#endif
+	);
 
 	if (parsedLine[0] == "sound:") {
 		const int angle = parsedLine[1].toInt();

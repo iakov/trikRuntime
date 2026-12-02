@@ -33,7 +33,7 @@ QtCameraImplementation::QtCameraImplementation(const QString & port)
 	QLOG_INFO() << "Available cameras:" << QCameraInfo::availableCameras().count();
 	for (auto & cameraInfo : QCameraInfo::availableCameras()) {
 		if (cameraInfo.deviceName() == port) {
-				decltype(mCamera) tmp(new QCamera(cameraInfo));
+				auto tmp = QScopedPointer<QCamera>(new QCamera(cameraInfo));
 				tmp.swap(mCamera);
 				break;
 		}

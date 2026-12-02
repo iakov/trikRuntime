@@ -45,7 +45,7 @@ public:
 
 	/// Returns true when the port is configured as an edge line sensor
 	/// (port property "lineIsEdge"), which drives the EdgeLine DSP algorithm.
-	bool isEdge() const;
+	[[nodiscard]] bool isEdge() const;
 
 	/// Consumes a DSP result: updates the reading and, for a detect() frame,
 	/// applies the tolerance factor and re-activates the DSP with the new range.

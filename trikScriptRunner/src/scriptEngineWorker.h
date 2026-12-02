@@ -55,13 +55,13 @@ public:
 	/// Create and initialize a new script engine.
 	/// Can be safely called from other threads.
 	/// @param supportThreads - true if created engine should support creation of threads.
-	ScriptEngine *createScriptEngine(bool supportThreads = true);
+	[[nodiscard]] ScriptEngine *createScriptEngine(bool supportThreads = true);
 
 	/// Copies given script engine creating a new one with the same context as existing one.
 	/// Note that functions will not be copied to a new engine due to limitations of Qt Scripting engine,
 	/// they need to be re-evaluated manually.
 	/// Can be safely called from other threads (to some extent. Original engine shall not simultaneously evaluate).
-	ScriptEngine *copyScriptEngine(const ScriptEngine *original);
+	[[nodiscard]] ScriptEngine *copyScriptEngine(const ScriptEngine *original);
 
 #ifndef TRIK_NOQSCRIPT
 #else

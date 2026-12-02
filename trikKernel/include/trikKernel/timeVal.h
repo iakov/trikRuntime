@@ -50,7 +50,7 @@ public:
 	/// "Minus" operator is for computing time interval between two timestamps, returns value in microsends.
 	/// @param left - a value before sign, usually "time after event".
 	/// @param right - a value after sign, usually "time before event".
-	friend int operator-(TimeVal left, TimeVal right);
+	friend int operator-(const TimeVal &left, const TimeVal &right);
 
 private:
 	TimeVal() = default;
@@ -63,7 +63,7 @@ private:
 	static constexpr uint32_t mShift = 8;
 };
 
-inline int operator-(TimeVal left, TimeVal right)
+inline int operator-(const TimeVal &left, const TimeVal &right)
 {
 	return (left.mTime - right.mTime) << TimeVal::mShift;
 }

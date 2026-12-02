@@ -36,22 +36,21 @@ CameraDevice::CameraDevice(const QString &port, const QString &mediaPath, const 
 	const QString src = cameraManager->deviceFile(port);
 
 	if (type == "qtmultimedia") {
-		decltype(mCameraImpl)(new QtCameraImplementation(src)).swap(mCameraImpl);
+		mCameraImpl.reset(new QtCameraImplementation(src));
 	} else if (type == "v4l2") {
 #ifdef Q_OS_LINUX
-		decltype(mCameraImpl)(new V4l2CameraImplementation(port, cameraManager)).swap(mCameraImpl);
+		mCameraImpl.reset(new V4l2CameraImplementation(port, cameraManager));
 #endif
 	} else if (type == "file") {
 		QStringList filters = configurer.childAttributeByPort(port, "camera", "filters").split(',');
-		decltype(mCameraImpl)(new ImitationCameraImplementation(filters, mediaPath)).swap(mCameraImpl);
+		mCameraImpl.reset(new ImitationCameraImplementation(filters, mediaPath));
 	}
 
 	if (mCameraImpl) {
 		mCameraImpl->setTempDir(mediaPath);
 	} else {
 		QLOG_ERROR() << "Failed to initialize camera device for " << src << ", falling back to imitation";
-		decltype(mCameraImpl)(new ImitationCameraImplementation(QStringList({"*.jpg", "*.png"}), mediaPath))
-			.swap(mCameraImpl);
+		mCameraImpl.reset(new ImitationCameraImplementation(QStringList({"*.jpg", "*.png"}), mediaPath));
 		mCameraImpl->setTempDir(mediaPath);
 	}
 

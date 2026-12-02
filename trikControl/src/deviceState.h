@@ -34,16 +34,16 @@ public:
 	DeviceInterface::Status status() const;
 
 	/// Returns true if device is in "ready" state.
-	bool isReady() const;
+	[[nodiscard]] bool isReady() const;
 
 	/// Returns true if device is in "starting" state.
-	bool isStarting() const;
+	[[nodiscard]] bool isStarting() const;
 
 	/// Returns true if device is in "stopped" state.
-	bool isStopped() const;
+	[[nodiscard]] bool isStopped() const;
 
 	/// Returns true if device is in "failure" state.
-	bool isFailed() const;
+	[[nodiscard]] bool isFailed() const;
 
 	/// Set "failure" state. Possible from every state. Failure is permanent. If device is in this state, other
 	/// state-changing commands are ignored quietly, so device can continue initialization sequence if possible, but
