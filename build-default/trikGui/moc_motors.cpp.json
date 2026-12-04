@@ -1,0 +1,30 @@
+{
+    "classes": [
+        {
+            "className": "Motors",
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "parent",
+                            "type": "QObject*"
+                        }
+                    ],
+                    "name": "setQmlParent",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "qualifiedClassName": "trikGui::Motors",
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QAbstractListModel"
+                }
+            ]
+        }
+    ],
+    "inputFile": "motors.h",
+    "outputRevision": 67
+}

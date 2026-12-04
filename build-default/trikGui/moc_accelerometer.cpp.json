@@ -1,0 +1,46 @@
+{
+    "classes": [
+        {
+            "className": "Accelerometer",
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "coords",
+                    "notify": "coordsChanged",
+                    "read": "coords",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QVector<int>",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "trikGui::Accelerometer",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "coordsChanged",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "public",
+                    "name": "renew",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "AbstractIndicator"
+                }
+            ]
+        }
+    ],
+    "inputFile": "accelerometer.h",
+    "outputRevision": 67
+}

@@ -1,0 +1,61 @@
+{
+    "classes": [
+        {
+            "className": "GyroscopeMock",
+            "object": true,
+            "qualifiedClassName": "trikGui::GyroscopeMock",
+            "slots": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "msec",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "calibrate",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "getCalibrationValues",
+                    "returnType": "QVector<int>"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "values",
+                            "type": "QVector<int>"
+                        }
+                    ],
+                    "name": "setCalibrationValues",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "isCalibrated",
+                    "returnType": "bool"
+                },
+                {
+                    "access": "public",
+                    "name": "readRawData",
+                    "returnType": "QVector<int>"
+                },
+                {
+                    "access": "public",
+                    "name": "read",
+                    "returnType": "QVector<int>"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "GyroSensorInterface"
+                }
+            ]
+        }
+    ],
+    "inputFile": "gyroscopeMock.h",
+    "outputRevision": 67
+}

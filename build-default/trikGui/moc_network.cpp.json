@@ -1,0 +1,92 @@
+{
+    "classes": [
+        {
+            "className": "Network",
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "hostName",
+                    "notify": "hostNameChanged",
+                    "read": "hostName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "ip",
+                    "notify": "ipChanged",
+                    "read": "ip",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "hullNumber",
+                    "notify": "hullNumberChanged",
+                    "read": "hullNumber",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "trikGui::Network",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "hostNameChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "ipChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "hullNumberChanged",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "private",
+                    "name": "updateIP",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "name": "updateHostname",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "name": "updateHullNumber",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "network.h",
+    "outputRevision": 67
+}

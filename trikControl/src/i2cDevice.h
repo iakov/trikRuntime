@@ -23,7 +23,7 @@ namespace trikHal {
 class MspI2cInterface;
 }
 
-namespace trikControl{
+namespace trikControl {
 
 /// Abstract i2c device
 class I2cDevice : public I2cDeviceInterface

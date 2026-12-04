@@ -1,0 +1,46 @@
+{
+    "classes": [
+        {
+            "className": "BatteryIndicator",
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "voltageValue",
+                    "notify": "voltageValueChanged",
+                    "read": "voltageValue",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "trikGui::BatteryIndicator",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "voltageValueChanged",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "private",
+                    "name": "renew",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "batteryIndicator.h",
+    "outputRevision": 67
+}

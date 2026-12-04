@@ -1,0 +1,30 @@
+{
+    "classes": [
+        {
+            "className": "Sensors",
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "parent",
+                            "type": "QObject*"
+                        }
+                    ],
+                    "name": "setQmlParent",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "qualifiedClassName": "trikGui::Sensors",
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QAbstractListModel"
+                }
+            ]
+        }
+    ],
+    "inputFile": "sensors.h",
+    "outputRevision": 67
+}

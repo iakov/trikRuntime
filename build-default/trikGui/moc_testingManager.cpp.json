@@ -1,0 +1,95 @@
+{
+    "classes": [
+        {
+            "classInfos": [
+                {
+                    "name": "QML.Element",
+                    "value": "Type"
+                },
+                {
+                    "name": "QML.Creatable",
+                    "value": "false"
+                },
+                {
+                    "name": "QML.UncreatableReason",
+                    "value": "Use TestingManager context property"
+                }
+            ],
+            "className": "TestingManager",
+            "enums": [
+                {
+                    "isClass": true,
+                    "isFlag": false,
+                    "name": "MotorType",
+                    "values": [
+                        "PowerMotor",
+                        "ServoMotor"
+                    ]
+                },
+                {
+                    "isClass": true,
+                    "isFlag": false,
+                    "name": "SensorType",
+                    "values": [
+                        "Sensors",
+                        "Encoder",
+                        "Gyroscope",
+                        "Accelerometer",
+                        "Camera",
+                        "PwmCapture"
+                    ]
+                }
+            ],
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "type",
+                            "type": "SensorType"
+                        }
+                    ],
+                    "name": "createSensors",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "type",
+                            "type": "MotorType"
+                        }
+                    ],
+                    "name": "createMotors",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "parent",
+                            "type": "QObject*"
+                        }
+                    ],
+                    "name": "setQmlParent",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "checkPwmCapture",
+                    "returnType": "bool"
+                }
+            ],
+            "object": true,
+            "qualifiedClassName": "trikGui::TestingManager",
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "testingManager.h",
+    "outputRevision": 67
+}

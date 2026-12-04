@@ -1,0 +1,106 @@
+{
+    "classes": [
+        {
+            "className": "RunningCode",
+            "methods": [
+                {
+                    "access": "public",
+                    "name": "abortScript",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "qualifiedClassName": "trikGui::RunningCode",
+            "signals": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "programName",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "showRunningCodeComponent",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "error",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "showErrorRunningCodeComponent",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "hideRunningCodeComponent",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "hideScriptComponent",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "fileName",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "scriptId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "showRunningCode",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "scriptId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "hideRunningCode",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "name": "hideScript",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "error",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "scriptId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "showError",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "runningCode.h",
+    "outputRevision": 67
+}

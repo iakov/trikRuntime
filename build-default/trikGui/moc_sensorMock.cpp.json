@@ -1,0 +1,29 @@
+{
+    "classes": [
+        {
+            "className": "SensorMock",
+            "object": true,
+            "qualifiedClassName": "trikGui::SensorMock",
+            "slots": [
+                {
+                    "access": "public",
+                    "name": "read",
+                    "returnType": "int"
+                },
+                {
+                    "access": "public",
+                    "name": "readRawData",
+                    "returnType": "int"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "SensorInterface"
+                }
+            ]
+        }
+    ],
+    "inputFile": "sensorMock.h",
+    "outputRevision": 67
+}

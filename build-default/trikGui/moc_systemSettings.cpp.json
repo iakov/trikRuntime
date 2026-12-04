@@ -1,0 +1,75 @@
+{
+    "classes": [
+        {
+            "className": "SystemSettings",
+            "enums": [
+                {
+                    "isClass": true,
+                    "isFlag": false,
+                    "name": "FileManagerRootType",
+                    "values": [
+                        "ScriptsDir",
+                        "AllFS"
+                    ]
+                }
+            ],
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "parent",
+                            "type": "QObject*"
+                        }
+                    ],
+                    "name": "setQmlParent",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "fileManagerRootType",
+                    "notify": "fileManagerRootTypeChanged",
+                    "read": "fileManagerRootType",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "FileManagerRootType",
+                    "user": false,
+                    "write": "setFileManagerRootType"
+                }
+            ],
+            "qualifiedClassName": "trikGui::SystemSettings",
+            "signals": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "path",
+                            "type": "trikGui::SystemSettings::FileManagerRootType"
+                        }
+                    ],
+                    "name": "currentFilesDirPath",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "fileManagerRootTypeChanged",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "systemSettings.h",
+    "outputRevision": 67
+}

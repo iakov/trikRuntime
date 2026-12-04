@@ -1,0 +1,24 @@
+{
+    "classes": [
+        {
+            "className": "AccelerometerMock",
+            "object": true,
+            "qualifiedClassName": "trikGui::AccelerometerMock",
+            "slots": [
+                {
+                    "access": "public",
+                    "name": "read",
+                    "returnType": "QVector<int>"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "VectorSensorInterface"
+                }
+            ]
+        }
+    ],
+    "inputFile": "accelerometerMock.h",
+    "outputRevision": 67
+}

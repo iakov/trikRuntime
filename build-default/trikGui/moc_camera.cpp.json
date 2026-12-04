@@ -1,0 +1,76 @@
+{
+    "classes": [
+        {
+            "className": "Camera",
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "namePhoto",
+                    "notify": "namePhotoChanged",
+                    "read": "namePhoto",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "trikGui::Camera",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "namePhotoChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "imageChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "cameraUnavailable",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "public",
+                    "name": "renew",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "port",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "doPhoto",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "doPhoto",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "AbstractIndicator"
+                },
+                {
+                    "access": "public",
+                    "name": "QQuickImageProvider"
+                }
+            ]
+        }
+    ],
+    "inputFile": "camera.h",
+    "outputRevision": 67
+}

@@ -1,0 +1,50 @@
+{
+    "classes": [
+        {
+            "className": "Information",
+            "methods": [
+                {
+                    "access": "public",
+                    "name": "osVersion",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "name": "macAddress",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "name": "wlanAdapterType",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "name": "serialMode",
+                    "returnType": "QString"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "parent",
+                            "type": "QObject*"
+                        }
+                    ],
+                    "name": "setQmlParent",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "qualifiedClassName": "trikGui::Information",
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "information.h",
+    "outputRevision": 67
+}

@@ -1,0 +1,180 @@
+{
+    "classes": [
+        {
+            "className": "NetworkInfoMock",
+            "gadget": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "member": "mSsid",
+                    "name": "ssid",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "member": "mIsKnown",
+                    "name": "isKnown",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "security",
+                    "read": "security",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "trikGui::NetworkInfoMock"
+        },
+        {
+            "className": "WiFiClientMock",
+            "enums": [
+                {
+                    "isClass": true,
+                    "isFlag": false,
+                    "name": "ConnectionState",
+                    "values": [
+                        "NotConnected",
+                        "Connecting",
+                        "Connected",
+                        "Errored"
+                    ]
+                }
+            ],
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "ssid",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "connectToSelectedNetwork",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "parent",
+                            "type": "QObject*"
+                        }
+                    ],
+                    "name": "setQmlParent",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "availableNetworks",
+                    "notify": "availableNetworksChanged",
+                    "read": "availableNetworks",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QVector<trikGui::NetworkInfoMock>",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "connectionState",
+                    "notify": "connectionStateChanged",
+                    "read": "connectionState",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "ConnectionState",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "currentSsid",
+                    "notify": "currentSsidChanged",
+                    "read": "currentSsid",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "ipValue",
+                    "notify": "ipValueChanged",
+                    "read": "ipValue",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "trikGui::WiFiClientMock",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "availableNetworksChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "connectionStateChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "currentSsidChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "ipValueChanged",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "private",
+                    "name": "onNetworksInfoUpdated",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QAbstractListModel"
+                }
+            ]
+        }
+    ],
+    "inputFile": "wiFiClientMock.h",
+    "outputRevision": 67
+}

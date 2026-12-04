@@ -1,0 +1,106 @@
+{
+    "classes": [
+        {
+            "className": "WiFiAP",
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "parent",
+                            "type": "QObject*"
+                        }
+                    ],
+                    "name": "setQmlParent",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "networkName",
+                    "notify": "networkNameChanged",
+                    "read": "networkName",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "password",
+                    "notify": "passwordChanged",
+                    "read": "password",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "ipValue",
+                    "notify": "ipValueChanged",
+                    "read": "ipValue",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "nameImage",
+                    "notify": "nameImageChanged",
+                    "read": "nameImage",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "trikGui::WiFiAP",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "networkNameChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "passwordChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "ipValueChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "nameImageChanged",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "wiFiAP.h",
+    "outputRevision": 67
+}

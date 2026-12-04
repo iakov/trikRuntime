@@ -1,0 +1,170 @@
+{
+    "classes": [
+        {
+            "className": "Controller",
+            "object": true,
+            "qualifiedClassName": "trikGui::Controller",
+            "signals": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fileName",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "scriptId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "showRunningWidget",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "scriptId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "hideRunningWidget",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "error",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "scriptId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "showError",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "hideGraphicsWidget",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "hideScriptWidgets",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "brickStopped",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "gamepadDisconnected",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "gamepadConnected",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "wiFiConnected",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "wiFiDisconnected",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "status",
+                            "type": "bool"
+                        }
+                    ],
+                    "name": "communicatorStatusChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "connected",
+                            "type": "bool"
+                        }
+                    ],
+                    "name": "mailboxStatusChanged",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "public",
+                    "name": "abortExecution",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "error",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "scriptId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "scriptExecutionCompleted",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "fileName",
+                            "type": "QString"
+                        },
+                        {
+                            "name": "scriptId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "scriptExecutionFromFileStarted",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "scriptId",
+                            "type": "int"
+                        }
+                    ],
+                    "name": "directScriptExecutionStarted",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "name": "updateCommunicatorStatus",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "controller.h",
+    "outputRevision": 67
+}

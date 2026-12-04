@@ -1,0 +1,217 @@
+{
+    "classes": [
+        {
+            "className": "NetworkInfo",
+            "gadget": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "member": "mSsid",
+                    "name": "ssid",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "member": "mIsKnown",
+                    "name": "isKnown",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "bool",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "security",
+                    "read": "security",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "trikGui::NetworkInfo"
+        },
+        {
+            "className": "WiFiClient",
+            "enums": [
+                {
+                    "isClass": true,
+                    "isFlag": false,
+                    "name": "ConnectionState",
+                    "values": [
+                        "NotConnected",
+                        "Connecting",
+                        "Connected",
+                        "Errored"
+                    ]
+                }
+            ],
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "ssid",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "connectToSelectedNetwork",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "parent",
+                            "type": "QObject*"
+                        }
+                    ],
+                    "name": "setQmlParent",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "availableNetworks",
+                    "notify": "availableNetworksChanged",
+                    "read": "availableNetworks",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QVector<trikGui::NetworkInfo>",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "connectionState",
+                    "notify": "connectionStateChanged",
+                    "read": "connectionState",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "ConnectionState",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "currentSsid",
+                    "notify": "currentSsidChanged",
+                    "read": "currentSsid",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                },
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "ipValue",
+                    "notify": "ipValueChanged",
+                    "read": "ipValue",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QString",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "trikGui::WiFiClient",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "availableNetworksChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "connectionStateChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "currentSsidChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "ipValueChanged",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "private",
+                    "name": "onNetworksInfoUpdated",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "name": "onConnected",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "reason",
+                            "type": "trikWiFi::DisconnectReason"
+                        }
+                    ],
+                    "name": "onDisconnected",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "name": "onStatusUpdated",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "message",
+                            "type": "QString"
+                        }
+                    ],
+                    "name": "onError",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "name": "onConnectionTimeout",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QAbstractListModel"
+                }
+            ]
+        }
+    ],
+    "inputFile": "wiFiClient.h",
+    "outputRevision": 67
+}

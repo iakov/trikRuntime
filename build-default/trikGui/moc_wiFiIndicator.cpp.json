@@ -1,0 +1,53 @@
+{
+    "classes": [
+        {
+            "className": "WiFiIndicator",
+            "methods": [
+                {
+                    "access": "public",
+                    "name": "isConnected",
+                    "returnType": "bool"
+                }
+            ],
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "mode",
+                    "notify": "modeChanged",
+                    "read": "mode",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "trikGui::WiFiMode::Mode",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "trikGui::WiFiIndicator",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "modeChanged",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "public",
+                    "name": "updateStatus",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "wiFiIndicator.h",
+    "outputRevision": 67
+}

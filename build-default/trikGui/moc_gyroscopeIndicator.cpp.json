@@ -1,0 +1,46 @@
+{
+    "classes": [
+        {
+            "className": "GyroscopeIndicator",
+            "object": true,
+            "properties": [
+                {
+                    "constant": false,
+                    "designable": true,
+                    "final": false,
+                    "name": "coords",
+                    "notify": "coordsChanged",
+                    "read": "coords",
+                    "required": false,
+                    "scriptable": true,
+                    "stored": true,
+                    "type": "QVector<int>",
+                    "user": false
+                }
+            ],
+            "qualifiedClassName": "trikGui::GyroscopeIndicator",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "coordsChanged",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "public",
+                    "name": "renew",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "AbstractIndicator"
+                }
+            ]
+        }
+    ],
+    "inputFile": "gyroscopeIndicator.h",
+    "outputRevision": 67
+}

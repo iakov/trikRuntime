@@ -1,0 +1,34 @@
+{
+    "classes": [
+        {
+            "className": "EncoderMock",
+            "object": true,
+            "qualifiedClassName": "trikGui::EncoderMock",
+            "slots": [
+                {
+                    "access": "public",
+                    "name": "read",
+                    "returnType": "int"
+                },
+                {
+                    "access": "public",
+                    "name": "readRawData",
+                    "returnType": "int"
+                },
+                {
+                    "access": "public",
+                    "name": "reset",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "EncoderInterface"
+                }
+            ]
+        }
+    ],
+    "inputFile": "encoderMock.h",
+    "outputRevision": 67
+}

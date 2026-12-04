@@ -1,0 +1,24 @@
+{
+    "classes": [
+        {
+            "className": "AutoRunner",
+            "object": true,
+            "qualifiedClassName": "trikGui::AutoRunner",
+            "slots": [
+                {
+                    "access": "private",
+                    "name": "doLaunch",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "autoRunner.h",
+    "outputRevision": 67
+}

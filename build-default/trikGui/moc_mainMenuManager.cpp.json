@@ -1,0 +1,99 @@
+{
+    "classes": [
+        {
+            "classInfos": [
+                {
+                    "name": "QML.Element",
+                    "value": "AppType"
+                },
+                {
+                    "name": "QML.Creatable",
+                    "value": "false"
+                },
+                {
+                    "name": "QML.UncreatableReason",
+                    "value": "Use MainMenuManager singleton"
+                }
+            ],
+            "className": "MainMenuManager",
+            "enums": [
+                {
+                    "isClass": true,
+                    "isFlag": false,
+                    "name": "AppType",
+                    "values": [
+                        "Files",
+                        "Testing",
+                        "Settings",
+                        "Network",
+                        "CommSettings",
+                        "Language",
+                        "SystemSettings",
+                        "AppearanceMode",
+                        "Information",
+                        "Feedback"
+                    ]
+                }
+            ],
+            "methods": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "appType",
+                            "type": "AppType"
+                        }
+                    ],
+                    "name": "createApp",
+                    "returnType": "void"
+                }
+            ],
+            "object": true,
+            "qualifiedClassName": "trikGui::MainMenuManager",
+            "signals": [
+                {
+                    "access": "public",
+                    "arguments": [
+                        {
+                            "name": "fileManagerRoot",
+                            "type": "SystemSettings::FileManagerRootType"
+                        }
+                    ],
+                    "name": "fileManagerRootChanged",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "showPowerConfirm",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "hidePowerConfirm",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "private",
+                    "arguments": [
+                        {
+                            "name": "path",
+                            "type": "SystemSettings::FileManagerRootType"
+                        }
+                    ],
+                    "name": "changeFileManagerRoot",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "mainMenuManager.h",
+    "outputRevision": 67
+}

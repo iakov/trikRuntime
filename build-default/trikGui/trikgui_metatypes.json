@@ -1,0 +1,2877 @@
+[
+    {
+        "classes": [
+            {
+                "className": "AbstractIndicator",
+                "object": true,
+                "qualifiedClassName": "trikGui::AbstractIndicator",
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "renew",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "abstractIndicator.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "AutoRunner",
+                "object": true,
+                "qualifiedClassName": "trikGui::AutoRunner",
+                "slots": [
+                    {
+                        "access": "private",
+                        "name": "doLaunch",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "autoRunner.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "BatteryIndicator",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "voltageValue",
+                        "notify": "voltageValueChanged",
+                        "read": "voltageValue",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::BatteryIndicator",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "voltageValueChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "private",
+                        "name": "renew",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "batteryIndicator.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "Controller",
+                "object": true,
+                "qualifiedClassName": "trikGui::Controller",
+                "signals": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "fileName",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "scriptId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "showRunningWidget",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "scriptId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "hideRunningWidget",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "error",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "scriptId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "showError",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "hideGraphicsWidget",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "hideScriptWidgets",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "brickStopped",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "gamepadDisconnected",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "gamepadConnected",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "wiFiConnected",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "wiFiDisconnected",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "status",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "communicatorStatusChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "connected",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "mailboxStatusChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "abortExecution",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "error",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "scriptId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "scriptExecutionCompleted",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "fileName",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "scriptId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "scriptExecutionFromFileStarted",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "scriptId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "directScriptExecutionStarted",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "name": "updateCommunicatorStatus",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "controller.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "EncoderIndicator",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "nameLabel",
+                        "read": "nameLabel",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "value",
+                        "notify": "valueChanged",
+                        "read": "value",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::EncoderIndicator",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "valueChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "renew",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "AbstractIndicator"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "encoderIndicator.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "FileManager",
+                "enums": [
+                    {
+                        "isClass": false,
+                        "isFlag": false,
+                        "name": "Roles",
+                        "values": [
+                            "FileNameRole",
+                            "IsDirRole",
+                            "FilePathRole"
+                        ]
+                    }
+                ],
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "index",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "open",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "index",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "remove",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "removeAll",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "index",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "isDir",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "currentPath",
+                        "notify": "currentPathChanged",
+                        "read": "currentPath",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::FileManager",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "currentPathChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QAbstractListModel"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "fileManager.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "Information",
+                "methods": [
+                    {
+                        "access": "public",
+                        "name": "osVersion",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "name": "macAddress",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "name": "wlanAdapterType",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "name": "serialMode",
+                        "returnType": "QString"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "qualifiedClassName": "trikGui::Information",
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "information.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "LanguageSelection",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "targetLanguage",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "switchLanguage",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "availableLocales",
+                        "read": "availableLocales",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QVector<QString>",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::LanguageSelection",
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QAbstractListModel"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "languageSelection.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "MotorLever",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "nameLabel",
+                        "read": "nameLabel",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "isOn",
+                        "notify": "isOnChanged",
+                        "read": "isOn",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false,
+                        "write": "setIsOn"
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "maxPower",
+                        "read": "maxPower",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "minPower",
+                        "read": "minPower",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "powerStep",
+                        "read": "powerStep",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "power",
+                        "notify": "powerChanged",
+                        "read": "power",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false,
+                        "write": "setPower"
+                    }
+                ],
+                "qualifiedClassName": "trikGui::MotorLever",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "isOnChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "powerChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "motorLever.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "Motors",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "qualifiedClassName": "trikGui::Motors",
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QAbstractListModel"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "motors.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "CommunicationSettings",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "newThirdFourthIpPart",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "connectToLeader",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "newHullNumber",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "setHullNumber",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "hullNumber",
+                        "read": "hullNumber",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "thirdFourthIpPart",
+                        "read": "thirdFourthIpPart",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::CommunicationSettings",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "invalidIpEntered",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "communicationSettings.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "RunningCode",
+                "methods": [
+                    {
+                        "access": "public",
+                        "name": "abortScript",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "qualifiedClassName": "trikGui::RunningCode",
+                "signals": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "programName",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "showRunningCodeComponent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "error",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "showErrorRunningCodeComponent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "hideRunningCodeComponent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "hideScriptComponent",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "fileName",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "scriptId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "showRunningCode",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "scriptId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "hideRunningCode",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "name": "hideScript",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "error",
+                                "type": "QString"
+                            },
+                            {
+                                "name": "scriptId",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "showError",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "runningCode.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "SensorIndicator",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "nameLabel",
+                        "read": "nameLabel",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "maxValue",
+                        "read": "maxValue",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "minValue",
+                        "read": "minValue",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "value",
+                        "notify": "valueChanged",
+                        "read": "value",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::SensorIndicator",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "valueChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "renew",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "AbstractIndicator"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "sensorIndicator.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "Sensors",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "qualifiedClassName": "trikGui::Sensors",
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QAbstractListModel"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "sensors.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "SystemSettings",
+                "enums": [
+                    {
+                        "isClass": true,
+                        "isFlag": false,
+                        "name": "FileManagerRootType",
+                        "values": [
+                            "ScriptsDir",
+                            "AllFS"
+                        ]
+                    }
+                ],
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "fileManagerRootType",
+                        "notify": "fileManagerRootTypeChanged",
+                        "read": "fileManagerRootType",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "FileManagerRootType",
+                        "user": false,
+                        "write": "setFileManagerRootType"
+                    }
+                ],
+                "qualifiedClassName": "trikGui::SystemSettings",
+                "signals": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "path",
+                                "type": "trikGui::SystemSettings::FileManagerRootType"
+                            }
+                        ],
+                        "name": "currentFilesDirPath",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "fileManagerRootTypeChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "systemSettings.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "WiFiAP",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "networkName",
+                        "notify": "networkNameChanged",
+                        "read": "networkName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "password",
+                        "notify": "passwordChanged",
+                        "read": "password",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "ipValue",
+                        "notify": "ipValueChanged",
+                        "read": "ipValue",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "nameImage",
+                        "notify": "nameImageChanged",
+                        "read": "nameImage",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::WiFiAP",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "networkNameChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "passwordChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "ipValueChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "nameImageChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "wiFiAP.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "NetworkInfo",
+                "gadget": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "member": "mSsid",
+                        "name": "ssid",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "member": "mIsKnown",
+                        "name": "isKnown",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "security",
+                        "read": "security",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::NetworkInfo"
+            },
+            {
+                "className": "WiFiClient",
+                "enums": [
+                    {
+                        "isClass": true,
+                        "isFlag": false,
+                        "name": "ConnectionState",
+                        "values": [
+                            "NotConnected",
+                            "Connecting",
+                            "Connected",
+                            "Errored"
+                        ]
+                    }
+                ],
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "ssid",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "connectToSelectedNetwork",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "availableNetworks",
+                        "notify": "availableNetworksChanged",
+                        "read": "availableNetworks",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QVector<trikGui::NetworkInfo>",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "connectionState",
+                        "notify": "connectionStateChanged",
+                        "read": "connectionState",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "ConnectionState",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "currentSsid",
+                        "notify": "currentSsidChanged",
+                        "read": "currentSsid",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "ipValue",
+                        "notify": "ipValueChanged",
+                        "read": "ipValue",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::WiFiClient",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "availableNetworksChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "connectionStateChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "currentSsidChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "ipValueChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "private",
+                        "name": "onNetworksInfoUpdated",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "name": "onConnected",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "reason",
+                                "type": "trikWiFi::DisconnectReason"
+                            }
+                        ],
+                        "name": "onDisconnected",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "name": "onStatusUpdated",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "message",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "onError",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "name": "onConnectionTimeout",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QAbstractListModel"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "wiFiClient.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "WiFiInit",
+                "methods": [
+                    {
+                        "access": "public",
+                        "name": "exit",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "restoring",
+                        "notify": "restoringChanged",
+                        "read": "isRestoring",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::WiFiInit",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "restoringChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "exitCode",
+                                "type": "int"
+                            },
+                            {
+                                "name": "exitStatus",
+                                "type": "QProcess::ExitStatus"
+                            }
+                        ],
+                        "name": "onProcessFinished",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "error",
+                                "type": "QProcess::ProcessError"
+                            }
+                        ],
+                        "name": "onProcessError",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "wiFiInit.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "Mode"
+                    },
+                    {
+                        "name": "QML.Creatable",
+                        "value": "false"
+                    },
+                    {
+                        "name": "QML.UncreatableReason",
+                        "value": "Use WiFiModeServer context property"
+                    }
+                ],
+                "className": "WiFiMode",
+                "enums": [
+                    {
+                        "isClass": true,
+                        "isFlag": false,
+                        "name": "Mode",
+                        "values": [
+                            "AccessPoint",
+                            "Client",
+                            "Unknown"
+                        ]
+                    }
+                ],
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "currentMode",
+                        "returnType": "Mode"
+                    },
+                    {
+                        "access": "public",
+                        "name": "createWiFiClient",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "createWiFiAP",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "mode",
+                                "type": "Mode"
+                            }
+                        ],
+                        "name": "setMode",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "initStatus",
+                        "notify": "initStatusChanged",
+                        "read": "initStatus",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::WiFiMode",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "initStatusChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "wiFiMode.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "WiFiIndicator",
+                "methods": [
+                    {
+                        "access": "public",
+                        "name": "isConnected",
+                        "returnType": "bool"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "mode",
+                        "notify": "modeChanged",
+                        "read": "mode",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "trikGui::WiFiMode::Mode",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::WiFiIndicator",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "modeChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "updateStatus",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "wiFiIndicator.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "OpenSocketIndicator",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "isConnected",
+                        "notify": "isConnectedChanged",
+                        "read": "isConnected",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::OpenSocketIndicator",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "isConnectedChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "status",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "changeStatus",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "openSocketIndicator.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "GamepadIndicator",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "isConnected",
+                        "notify": "isConnectedChanged",
+                        "read": "isConnected",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::GamepadIndicator",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "isConnectedChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "setOn",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "setOff",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "connected",
+                                "type": "bool"
+                            }
+                        ],
+                        "name": "connected",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "gamepadIndicator.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "GyroscopeIndicator",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "coords",
+                        "notify": "coordsChanged",
+                        "read": "coords",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QVector<int>",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::GyroscopeIndicator",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "coordsChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "renew",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "AbstractIndicator"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "gyroscopeIndicator.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "Accelerometer",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "coords",
+                        "notify": "coordsChanged",
+                        "read": "coords",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QVector<int>",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::Accelerometer",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "coordsChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "renew",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "AbstractIndicator"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "accelerometer.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "Network",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "hostName",
+                        "notify": "hostNameChanged",
+                        "read": "hostName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "ip",
+                        "notify": "ipChanged",
+                        "read": "ip",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "hullNumber",
+                        "notify": "hullNumberChanged",
+                        "read": "hullNumber",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::Network",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "hostNameChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "ipChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "hullNumberChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "private",
+                        "name": "updateIP",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "name": "updateHostname",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "name": "updateHullNumber",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "network.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "Camera",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "namePhoto",
+                        "notify": "namePhotoChanged",
+                        "read": "namePhoto",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::Camera",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "namePhotoChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "imageChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "cameraUnavailable",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "renew",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "port",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "doPhoto",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "doPhoto",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "AbstractIndicator"
+                    },
+                    {
+                        "access": "public",
+                        "name": "QQuickImageProvider"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "camera.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "PwmCaptureIndicator",
+                "object": true,
+                "properties": [
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "nameLabel",
+                        "read": "nameLabel",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "maxValue",
+                        "read": "maxValue",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": true,
+                        "designable": true,
+                        "final": false,
+                        "name": "minValue",
+                        "read": "minValue",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "value",
+                        "notify": "valueChanged",
+                        "read": "value",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "int",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::PwmCaptureIndicator",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "valueChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "renew",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "AbstractIndicator"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "pwmCaptureIndicator.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "AppType"
+                    },
+                    {
+                        "name": "QML.Creatable",
+                        "value": "false"
+                    },
+                    {
+                        "name": "QML.UncreatableReason",
+                        "value": "Use MainMenuManager singleton"
+                    }
+                ],
+                "className": "MainMenuManager",
+                "enums": [
+                    {
+                        "isClass": true,
+                        "isFlag": false,
+                        "name": "AppType",
+                        "values": [
+                            "Files",
+                            "Testing",
+                            "Settings",
+                            "Network",
+                            "CommSettings",
+                            "Language",
+                            "SystemSettings",
+                            "AppearanceMode",
+                            "Information",
+                            "Feedback"
+                        ]
+                    }
+                ],
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "appType",
+                                "type": "AppType"
+                            }
+                        ],
+                        "name": "createApp",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "qualifiedClassName": "trikGui::MainMenuManager",
+                "signals": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "fileManagerRoot",
+                                "type": "SystemSettings::FileManagerRootType"
+                            }
+                        ],
+                        "name": "fileManagerRootChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "showPowerConfirm",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "hidePowerConfirm",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "private",
+                        "arguments": [
+                            {
+                                "name": "path",
+                                "type": "SystemSettings::FileManagerRootType"
+                            }
+                        ],
+                        "name": "changeFileManagerRoot",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "mainMenuManager.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "classInfos": [
+                    {
+                        "name": "QML.Element",
+                        "value": "Type"
+                    },
+                    {
+                        "name": "QML.Creatable",
+                        "value": "false"
+                    },
+                    {
+                        "name": "QML.UncreatableReason",
+                        "value": "Use TestingManager context property"
+                    }
+                ],
+                "className": "TestingManager",
+                "enums": [
+                    {
+                        "isClass": true,
+                        "isFlag": false,
+                        "name": "MotorType",
+                        "values": [
+                            "PowerMotor",
+                            "ServoMotor"
+                        ]
+                    },
+                    {
+                        "isClass": true,
+                        "isFlag": false,
+                        "name": "SensorType",
+                        "values": [
+                            "Sensors",
+                            "Encoder",
+                            "Gyroscope",
+                            "Accelerometer",
+                            "Camera",
+                            "PwmCapture"
+                        ]
+                    }
+                ],
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "type",
+                                "type": "SensorType"
+                            }
+                        ],
+                        "name": "createSensors",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "type",
+                                "type": "MotorType"
+                            }
+                        ],
+                        "name": "createMotors",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "checkPwmCapture",
+                        "returnType": "bool"
+                    }
+                ],
+                "object": true,
+                "qualifiedClassName": "trikGui::TestingManager",
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "testingManager.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "AccelerometerMock",
+                "object": true,
+                "qualifiedClassName": "trikGui::AccelerometerMock",
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "read",
+                        "returnType": "QVector<int>"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "VectorSensorInterface"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "accelerometerMock.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "EncoderMock",
+                "object": true,
+                "qualifiedClassName": "trikGui::EncoderMock",
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "read",
+                        "returnType": "int"
+                    },
+                    {
+                        "access": "public",
+                        "name": "readRawData",
+                        "returnType": "int"
+                    },
+                    {
+                        "access": "public",
+                        "name": "reset",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "EncoderInterface"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "encoderMock.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "GyroscopeMock",
+                "object": true,
+                "qualifiedClassName": "trikGui::GyroscopeMock",
+                "slots": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "msec",
+                                "type": "int"
+                            }
+                        ],
+                        "name": "calibrate",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "getCalibrationValues",
+                        "returnType": "QVector<int>"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "values",
+                                "type": "QVector<int>"
+                            }
+                        ],
+                        "name": "setCalibrationValues",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "isCalibrated",
+                        "returnType": "bool"
+                    },
+                    {
+                        "access": "public",
+                        "name": "readRawData",
+                        "returnType": "QVector<int>"
+                    },
+                    {
+                        "access": "public",
+                        "name": "read",
+                        "returnType": "QVector<int>"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "GyroSensorInterface"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "gyroscopeMock.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "SensorMock",
+                "object": true,
+                "qualifiedClassName": "trikGui::SensorMock",
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "read",
+                        "returnType": "int"
+                    },
+                    {
+                        "access": "public",
+                        "name": "readRawData",
+                        "returnType": "int"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "SensorInterface"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "sensorMock.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "ModeManager",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "mode",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "switchMode",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "getCurrentMode",
+                        "returnType": "QString"
+                    }
+                ],
+                "object": true,
+                "qualifiedClassName": "trikGui::ModeManager",
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "modeManager.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "WiFiAPMock",
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "networkName",
+                        "notify": "networkNameChanged",
+                        "read": "networkName",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "password",
+                        "notify": "passwordChanged",
+                        "read": "password",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "ipValue",
+                        "notify": "ipValueChanged",
+                        "read": "ipValue",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "nameImage",
+                        "notify": "nameImageChanged",
+                        "read": "nameImage",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::WiFiAPMock",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "networkNameChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "passwordChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "ipValueChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "nameImageChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "wiFiAPMock.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "NetworkInfoMock",
+                "gadget": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "member": "mSsid",
+                        "name": "ssid",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "member": "mIsKnown",
+                        "name": "isKnown",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "bool",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "security",
+                        "read": "security",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::NetworkInfoMock"
+            },
+            {
+                "className": "WiFiClientMock",
+                "enums": [
+                    {
+                        "isClass": true,
+                        "isFlag": false,
+                        "name": "ConnectionState",
+                        "values": [
+                            "NotConnected",
+                            "Connecting",
+                            "Connected",
+                            "Errored"
+                        ]
+                    }
+                ],
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "ssid",
+                                "type": "QString"
+                            }
+                        ],
+                        "name": "connectToSelectedNetwork",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "availableNetworks",
+                        "notify": "availableNetworksChanged",
+                        "read": "availableNetworks",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QVector<trikGui::NetworkInfoMock>",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "connectionState",
+                        "notify": "connectionStateChanged",
+                        "read": "connectionState",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "ConnectionState",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "currentSsid",
+                        "notify": "currentSsidChanged",
+                        "read": "currentSsid",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    },
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "ipValue",
+                        "notify": "ipValueChanged",
+                        "read": "ipValue",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::WiFiClientMock",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "availableNetworksChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "connectionStateChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "currentSsidChanged",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "ipValueChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "private",
+                        "name": "onNetworksInfoUpdated",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QAbstractListModel"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "wiFiClientMock.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "WiFiModeMock",
+                "enums": [
+                    {
+                        "isClass": true,
+                        "isFlag": false,
+                        "name": "Mode",
+                        "values": [
+                            "AccessPoint",
+                            "Client",
+                            "Unknown"
+                        ]
+                    }
+                ],
+                "methods": [
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "parent",
+                                "type": "QObject*"
+                            }
+                        ],
+                        "name": "setQmlParent",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "currentMode",
+                        "returnType": "Mode"
+                    },
+                    {
+                        "access": "public",
+                        "name": "createWiFiClient",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "createWiFiAP",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "arguments": [
+                            {
+                                "name": "mode",
+                                "type": "Mode"
+                            }
+                        ],
+                        "name": "setMode",
+                        "returnType": "void"
+                    }
+                ],
+                "object": true,
+                "properties": [
+                    {
+                        "constant": false,
+                        "designable": true,
+                        "final": false,
+                        "name": "initStatus",
+                        "notify": "initStatusChanged",
+                        "read": "initStatus",
+                        "required": false,
+                        "scriptable": true,
+                        "stored": true,
+                        "type": "QString",
+                        "user": false
+                    }
+                ],
+                "qualifiedClassName": "trikGui::WiFiModeMock",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "initStatusChanged",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QObject"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "wiFiModeMock.h",
+        "outputRevision": 67
+    },
+    {
+        "classes": [
+            {
+                "className": "TrikGuiApplication",
+                "object": true,
+                "qualifiedClassName": "trikGui::TrikGuiApplication",
+                "signals": [
+                    {
+                        "access": "public",
+                        "name": "showPowerConfirm",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "public",
+                        "name": "hidePowerConfirm",
+                        "returnType": "void"
+                    }
+                ],
+                "slots": [
+                    {
+                        "access": "public",
+                        "name": "forceRepaint",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "name": "shutdownSoon",
+                        "returnType": "void"
+                    },
+                    {
+                        "access": "private",
+                        "name": "shutdown",
+                        "returnType": "void"
+                    }
+                ],
+                "superClasses": [
+                    {
+                        "access": "public",
+                        "name": "QGuiApplication"
+                    }
+                ]
+            }
+        ],
+        "inputFile": "trikGuiApplication.h",
+        "outputRevision": 67
+    }
+]

@@ -1,0 +1,24 @@
+{
+    "classes": [
+        {
+            "className": "AbstractIndicator",
+            "object": true,
+            "qualifiedClassName": "trikGui::AbstractIndicator",
+            "slots": [
+                {
+                    "access": "public",
+                    "name": "renew",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "abstractIndicator.h",
+    "outputRevision": 67
+}

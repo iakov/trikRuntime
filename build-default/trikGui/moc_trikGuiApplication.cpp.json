@@ -1,0 +1,46 @@
+{
+    "classes": [
+        {
+            "className": "TrikGuiApplication",
+            "object": true,
+            "qualifiedClassName": "trikGui::TrikGuiApplication",
+            "signals": [
+                {
+                    "access": "public",
+                    "name": "showPowerConfirm",
+                    "returnType": "void"
+                },
+                {
+                    "access": "public",
+                    "name": "hidePowerConfirm",
+                    "returnType": "void"
+                }
+            ],
+            "slots": [
+                {
+                    "access": "public",
+                    "name": "forceRepaint",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "name": "shutdownSoon",
+                    "returnType": "void"
+                },
+                {
+                    "access": "private",
+                    "name": "shutdown",
+                    "returnType": "void"
+                }
+            ],
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QGuiApplication"
+                }
+            ]
+        }
+    ],
+    "inputFile": "trikGuiApplication.h",
+    "outputRevision": 67
+}
