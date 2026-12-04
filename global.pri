@@ -223,7 +223,7 @@ CONFIG += c++17
 
 DEFINES += QT_FORCE_ASSERTS
 
-QMAKE_CXXFLAGS += -pedantic-errors -Wextra -Werror
+QMAKE_CXXFLAGS += -pedantic-errors -Wextra -Werror -Werror=double-promotion
 
 !clang: QMAKE_CXXFLAGS += -ansi
 
