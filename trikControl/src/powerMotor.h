@@ -44,21 +44,21 @@ public:
 
 	~PowerMotor() override;
 
-	Status status() const override;
+	[[nodiscard]] Status status() const override;
 
-	int minControl() const override;
+	[[nodiscard]] int minControl() const override;
 
-	int maxControl() const override;
+	[[nodiscard]] int maxControl() const override;
 
 public Q_SLOTS:
 	void setPower(int power, bool constrain = true) override;
 
-	int power() const override;
+	[[nodiscard]] int power() const override;
 
 	void powerOff() override;
 
 	/// Returns currently set period of a motor.
-	int period() const;
+	[[nodiscard]] int period() const;
 
 	/// Sets current motor period.
 	/// Period of pulses is a time interval between two characteristic points of two adjacent pulses.
@@ -71,10 +71,10 @@ private:
 	void lineariseMotor(const QString &port, const trikKernel::Configurer &configurer);
 
 	MspCommunicatorInterface &mCommunicator;
-	int mMspCommandNumber;
+	int mMspCommandNumber {};
 	const bool mInvert;
 	int mCurrentPower;
-	int mCurrentPeriod;
+	int mCurrentPeriod {};
 	DeviceState mState;
 	QVector<int> mPowerMap;
 };
