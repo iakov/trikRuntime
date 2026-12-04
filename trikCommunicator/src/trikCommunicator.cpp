@@ -34,6 +34,7 @@ TrikCommunicator::TrikCommunicator(trikScriptRunner::TrikScriptRunner &runner, c
 {
 }
 
+// NOLINTNEXTLINE(performance-unnecessary-value-param)
 TrikCommunicator::TrikCommunicator(const trikKernel::DifferentOwnerPointer<trikScriptRunner::TrikScriptRunner> &runner,
 	const QString &configVersion)
 	: trikNetwork::TrikServer([this]() { return connectionFactory(); })
@@ -58,7 +59,7 @@ TrikCommunicator::~TrikCommunicator()
 
 Connection *TrikCommunicator::connectionFactory()
 {
-	Connection *const connection = new Connection(*mTrikScriptRunner, mConfigVersion);
+	auto *const connection = new Connection(*mTrikScriptRunner, mConfigVersion);
 	connect(connection, &Connection::stopCommandReceived, this, &TrikCommunicator::stopCommandReceived);
 	return connection;
 }
