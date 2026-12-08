@@ -122,10 +122,12 @@ void TrikJavaScriptRunner::runDirectCommand(const QString &command)
 
 void TrikJavaScriptRunner::abort()
 {
-	// Ugly and unsafe to call these methods from an incorrect thread, but who cares ...
 	if (mScriptEngineWorker && !mFinishing) {
 		mScriptEngineWorker->stopScript();
-		mScriptEngineWorker->resetBrick();
+		bool wasRunning = mScriptEngineWorker->wasScriptRunning();
+		if (wasRunning) {
+			mScriptEngineWorker->resetBrick();
+		}
 	}
 }
 

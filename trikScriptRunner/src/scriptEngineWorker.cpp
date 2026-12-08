@@ -19,6 +19,7 @@
 #	include <QtScript/QScriptValueIterator>
 #else
 #	include <QtQml/QJSEngine>
+#	include <QtQml/QQmlEngine>
 #endif
 
 #include <QtCore/QPointer>
@@ -251,6 +252,7 @@ void ScriptEngineWorker::stopScript()
 		Q_EMIT completed(msg, mScriptId);
 	}
 
+	mWasScriptRunning = true;
 	mState = ready;
 
 	QLOG_INFO() << "ScriptEngineWorker: stopping complete";
@@ -315,7 +317,11 @@ void ScriptEngineWorker::run(const QString &script, int scriptId)
 
 void ScriptEngineWorker::doRun(const QString &script)
 {
-	mBrick->keys()->reset();
+	if (mBrick) {
+		mBrick->keys()->reset();
+	} else {
+		QLOG_ERROR() << "Brick is null in doRun()";
+	}
 	mThreading.startMainThread(script);
 	mState = running;
 	mThreading.waitForAll();
@@ -376,6 +382,7 @@ void ScriptEngineWorker::doRunDirect(const QString &command, int scriptId)
 
 void ScriptEngineWorker::startScriptEvaluation(int scriptId)
 {
+	mWasScriptRunning = false;
 	QLOG_INFO() << "ScriptEngineWorker: starting script" << scriptId << ", thread:" << QThread::currentThread();
 	mState = starting;
 	mScriptId = scriptId;
@@ -452,6 +459,9 @@ ScriptEngine *ScriptEngineWorker::createScriptEngine(bool supportThreads)
 #else
 	mScriptEngines[QThread::currentThreadId()] = engine;
 	sEngineForThread = engine;
+	// Prevent QJSEngine from deleting the worker during engine destruction.
+	// QJSEngine::newQObject() takes JS ownership by default.
+	QQmlEngine::setObjectOwnership(this, QQmlEngine::CppOwnership);
 #endif
 
 	engine->globalObject().setProperty("brick", engine->newQObject(mBrick));
@@ -463,8 +473,10 @@ ScriptEngine *ScriptEngineWorker::createScriptEngine(bool supportThreads)
 		engine->globalObject().setProperty("mailbox", engine->newQObject(mMailbox));
 	}
 
-	if (auto gamepad = mBrick->gamepad()) {
-		engine->globalObject().setProperty("gamepad", engine->newQObject(gamepad));
+	if (mBrick) {
+		if (auto gamepad = mBrick->gamepad()) {
+			engine->globalObject().setProperty("gamepad", engine->newQObject(gamepad));
+		}
 	}
 
 	if (supportThreads) {

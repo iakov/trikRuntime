@@ -111,6 +111,11 @@ void Threading::startThread(const QString &threadId, ScriptEngine *engine, const
 
 void Threading::waitForAll()
 {
+	if (mInWaitForAll) {
+		return;
+	}
+	mInWaitForAll = true;
+
 	QEventLoop wait;
 	connect(this, &Threading::finished, &wait, &QEventLoop::quit);
 	mThreadsMutex.lock();
@@ -119,6 +124,8 @@ void Threading::waitForAll()
 	if (hasThreads) {
 		wait.exec();
 	}
+
+	mInWaitForAll = false;
 }
 
 void Threading::joinThread(const QString &threadId)
@@ -153,6 +160,21 @@ void Threading::reset()
 {
 	if (!tryLockReset()) {
 		return;
+	}
+
+	// If called from within a ScriptThread, queue reset to the worker thread
+	// (where Threading lives) to avoid destroying the QThread from within its
+	// own run() context.
+	{
+		QMutexLocker locker(&mThreadsMutex);
+		for (auto &&t : mThreads) {
+			if (t.data() == QThread::currentThread()) {
+				mResetStarted = false;
+				mResetMutex.unlock();
+				QMetaObject::invokeMethod(this, &Threading::reset, Qt::QueuedConnection);
+				return;
+			}
+		}
 	}
 
 	mResetStarted = true;
@@ -198,15 +220,24 @@ void Threading::threadFinished(const QString &id)
 
 	mResetMutex.lock();
 	mThreadsMutex.lock();
+	if (!mThreads.contains(id)) {
+		mThreadsMutex.unlock();
+		mResetMutex.unlock();
+		return;
+	}
+
 	if (!mThreads[id]->error().isEmpty() && mErrorMessage.isEmpty()) {
 		mErrorMessage = mThreads[id]->error();
 	}
 
 	QLOG_INFO() << "Thread" << id << "has finished, thread object" << mThreads[id];
+	auto thread = mThreads[id];
 	mThreads.remove(id);
 	mFinishedThreads.insert(id);
 	mThreadsMutex.unlock();
 	mResetMutex.unlock();
+
+	thread->wait();
 
 	if (!mErrorMessage.isEmpty()) {
 		reset();
