@@ -78,6 +78,7 @@ void ScriptThread::run()
 		loop.exec();
 	}
 
+	mEvaluationFinished.storeRelaxed(1);
 	mEngine.reset();
 	QLOG_INFO() << "Ended evaluation, thread" << this;
 }
@@ -89,7 +90,7 @@ void ScriptThread::abort()
 		mEngine->abortEvaluation();
 	}
 #else
-	if (mEngine) {
+	if (mEngine && !mEvaluationFinished.loadRelaxed()) {
 		mEngine->setInterrupted(true);
 	}
 #endif
