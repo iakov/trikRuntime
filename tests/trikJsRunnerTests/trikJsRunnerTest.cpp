@@ -288,7 +288,7 @@ TEST_F(TrikJsRunnerTest, rapidRunAbortStress)
 // Disabled: pre-existing QThread lifecycle bug ("QThread: Destroyed while thread
 // is still running") in the QScriptEngine threading path causes this test to
 // hang. Tracked in THREADING_ARCHITECTURE.md §8.2 and plan noqscript-thread-lifecycle.
-TEST_F(TrikJsRunnerTest, DISABLED_threadForkJoin)
+TEST_F(TrikJsRunnerTest, threadForkJoin)
 {
 	auto err = run("var result = \"\"; Threading.startThread(\"worker\", function() { result = \"hello from worker\"; }); Threading.joinThread(\"worker\"); assert(result == \"hello from worker\");", "_.js");
 	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
