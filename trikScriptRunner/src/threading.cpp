@@ -212,6 +212,16 @@ void Threading::reset()
 
 	waitForAll();
 
+	// Ensure all threads have actually stopped before mThreads is destroyed.
+	for (auto &&thread : mThreads) {
+		if (thread->isRunning()) {
+			if (!thread->wait(5000)) {
+				QLOG_WARN() << "Threading: thread" << thread->id()
+					    << "did not finish within 5000ms";
+			}
+		}
+	}
+
 	#ifndef TRIK_NOQSCRIPT
 	qDeleteAll(mMessageQueueMutexes);
 	qDeleteAll(mMessageQueueConditions);

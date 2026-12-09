@@ -20,6 +20,7 @@
 #include "src/scriptEngineWorker.h"
 #include "src/scriptExecutionControl.h"
 
+#include <QThread>
 #include <QEventLoop>
 #include <QsLog.h>
 

@@ -38,6 +38,7 @@
 
 #include <QCoreApplication>
 #include <QFileInfo>
+#include <QRegularExpression>
 #include <QsLog.h>
 
 #define REGISTER_METATYPE_FOR_ENGINE(TYPE) Scriptable<TYPE>::registerMetatype(engine);
@@ -57,11 +58,7 @@ static QScriptValue include(QScriptContext *context, QScriptEngine *engine)
 
 	const auto &scriptValue = engine->globalObject().property(scriptEngineWorkerName);
 	if (auto scriptWorkerValue = qobject_cast<ScriptEngineWorker *>(scriptValue.toQObject())) {
-		auto connection = (QThread::currentThread() != engine->thread()) ? Qt::BlockingQueuedConnection
-		                                                                 : Qt::DirectConnection;
-		QMetaObject::invokeMethod(scriptWorkerValue, [scriptWorkerValue, filename, engine]() {
-			scriptWorkerValue->evalInclude(filename, engine);
-		}, connection);
+		scriptWorkerValue->evalInclude(filename, engine);
 	}
 
 	return {};
@@ -122,13 +119,10 @@ static ScriptValue includeFn(ScriptValue /*thisObj*/, const QVector<ScriptValue>
 	if (!engine) {
 		return ScriptValue();
 	}
-	auto connection =
-		(QThread::currentThread() != engine->thread()) ? Qt::BlockingQueuedConnection : Qt::DirectConnection;
 	auto *worker = dynamic_cast<ScriptEngineWorker *>(
 		engine->globalObject().property(scriptEngineWorkerName).toQObject());
 	if (worker) {
-		QMetaObject::invokeMethod(worker,
-			[worker, filename, engine]() { worker->evalInclude(filename, engine); }, connection);
+		worker->evalInclude(filename, engine);
 	}
 	return ScriptValue();
 }
@@ -197,7 +191,13 @@ void ScriptEngineWorker::brickBeep()
 void ScriptEngineWorker::evalInclude(const QString &filename, ScriptEngine *const engine)
 {
 	QFileInfo fi(mWorkingDirectory, filename);
-	evalExternalFile(fi.absoluteFilePath(), engine);
+	const auto &absPath = fi.absoluteFilePath();
+	if (QFileInfo::exists(absPath)) {
+		evalExternalFile(absPath, engine);
+	} else {
+		// Fall back to Qt resources (for files bundled via .qrc)
+		evalExternalFile(":/data/" + filename, engine);
+	}
 }
 
 void ScriptEngineWorker::setWorkingDir(const QString &workingDir)
@@ -274,7 +274,7 @@ void ScriptEngineWorker::resetBrick()
 		QLOG_INFO() << "ScriptEngineWorker: resetBrick re-queued from thread" << currentThread << "to" << thread();
 		QEventLoop w;
 		connect(this, &ScriptEngineWorker::resetCompleted, &w, &QEventLoop::quit, Qt::QueuedConnection);
-		QMetaObject::invokeMethod(this, &ScriptEngineWorker::resetBrick);
+		QMetaObject::invokeMethod(this, [this]() { resetBrick(); }, Qt::QueuedConnection);
 		w.exec();
 		return;
 	}
@@ -330,7 +330,37 @@ void ScriptEngineWorker::doRun(const QString &script)
 	} else {
 		QLOG_ERROR() << "Brick is null in doRun()";
 	}
-	mThreading.startMainThread(script);
+
+	// Resolve include() calls at script start time so that variables
+	// declared in included files are in the same scope as the main script.
+	// QScriptEngine::evaluate() called from within a native function callback
+	// creates variables in a temporary scope, not the caller's scope.
+	QString processedScript = script;
+	{
+		const QRegularExpression includeRe(QStringLiteral("include\\s*\\(\\s*[\"']([^\"']+)[\"']\\s*\\)"));
+		QRegularExpressionMatch match;
+		while ((match = includeRe.match(processedScript)).hasMatch()) {
+			const auto &filename = match.captured(1);
+			QString filepath;
+			QFileInfo fi(mWorkingDirectory, filename);
+			const auto &absPath = fi.absoluteFilePath();
+			if (QFileInfo::exists(absPath)) {
+				filepath = absPath;
+			} else {
+				filepath = QStringLiteral(":/data/") + filename;
+			}
+
+			if (QFileInfo::exists(filepath)) {
+				const auto &includedCode = trikKernel::FileUtils::readFromFile(filepath);
+				processedScript.replace(match.capturedStart(), match.capturedLength(), includedCode);
+			} else {
+				QLOG_ERROR() << "Include file not found:" << filename;
+				break;
+			}
+		}
+	}
+
+	mThreading.startMainThread(processedScript);
 	{ QMutexLocker stateLocker(&mScriptStateMutex); mState = running; }
 	mThreading.waitForAll();
 	const QString error = mThreading.errorMessage();
