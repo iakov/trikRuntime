@@ -259,3 +259,84 @@ TEST_F(TrikJsRunnerTest, directCommandThatQuitsImmediatelyTest)
 				       + testFileName + "', true); script.quit();");
 	ASSERT_FALSE(QFileInfo::exists(testFileName));
 }
+
+TEST_F(TrikJsRunnerTest, eventDrivenTimerTest)
+{
+	auto err = run("var count = 0; script.repeat(50, function() { count++; }); script.wait(300); assert(count >= 2); script.quit();", "_.js");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+}
+
+TEST_F(TrikJsRunnerTest, abortDuringWait)
+{
+	QTimer::singleShot(500, &scriptRunner(), &trikScriptRunner::TrikScriptRunnerInterface::abort);
+	auto err = run("script.wait(30000);", "_.js");
+	ASSERT_NE(err, EXIT_TIMEOUT); // Abort must interrupt wait before 30s timeout
+}
+
+TEST_F(TrikJsRunnerTest, rapidRunAbortStress)
+{
+	for (int i = 0; i < 10; ++i) {
+		scriptRunner().run("script.wait(50);", "_.js");
+		tests::utils::Wait::wait(20);
+		scriptRunner().abort();
+	}
+	auto err = run("1", "_.js");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+}
+
+#if !defined(TRIK_NOQSCRIPT) && !defined(__SANITIZE_ADDRESS__)
+// Disabled: pre-existing QThread lifecycle bug ("QThread: Destroyed while thread
+// is still running") in the QScriptEngine threading path causes this test to
+// hang. Tracked in THREADING_ARCHITECTURE.md §8.2 and plan noqscript-thread-lifecycle.
+TEST_F(TrikJsRunnerTest, DISABLED_threadForkJoin)
+{
+	auto err = run("var result = \"\"; Threading.startThread(\"worker\", function() { result = \"hello from worker\"; }); Threading.joinThread(\"worker\"); assert(result == \"hello from worker\");", "_.js");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+}
+#endif
+
+#if !defined(TRIK_NOQSCRIPT) && !defined(__SANITIZE_ADDRESS__)
+TEST_F(TrikJsRunnerTest, threadMessaging)
+{
+	// ASan-disabled: all QScriptEngine threading tests have a pre-existing
+	// heap-use-after-free that crashes under AddressSanitizer. See threadForkJoin.
+	auto err = run("Threading.startThread(\"sender\", function() { Threading.sendMessage(\"receiver\", \"ping\"); }); Threading.startThread(\"receiver\", function() { var msg = Threading.receiveMessage(true); assert(msg == \"ping\"); }); Threading.joinThread(\"sender\"); Threading.joinThread(\"receiver\");", "_.js");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+}
+#endif
+
+#if !defined(TRIK_NOQSCRIPT) && !defined(__SANITIZE_ADDRESS__)
+TEST_F(TrikJsRunnerTest, threadKill)
+{
+	auto err = run("Threading.startThread(\"worker\", function() { while(true) { } }); Threading.killThread(\"worker\"); Threading.joinThread(\"worker\");", "_.js");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+}
+#endif
+
+#if !defined(TRIK_NOQSCRIPT) && !defined(__SANITIZE_ADDRESS__)
+TEST_F(TrikJsRunnerTest, threadErrorPropagation)
+{
+	auto err = run("Threading.startThread(\"bad\", function() { throw \"oops\"; }); Threading.joinThread(\"bad\");", "_.js");
+	ASSERT_EQ(err, EXIT_SCRIPT_ERROR);
+}
+#endif
+
+TEST_F(TrikJsRunnerTest, directCommandDuringEventDriven)
+{
+	scriptRunner().run("script.repeat(100, function() { });", "_.js");
+	auto err = runDirectCommandAndWaitForQuit("print('direct'); script.quit();");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+	ASSERT_TRUE(mStdOut.contains("direct"));
+}
+
+TEST_F(TrikJsRunnerTest, sensorPollingTest)
+{
+	auto err = run("var val = brick.sensor(A1).read(); assert(val >= 0);", "_.js");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+}
+
+TEST_F(TrikJsRunnerTest, includeTest)
+{
+	auto err = runFromFile("include-main.js");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+}
