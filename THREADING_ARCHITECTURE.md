@@ -597,6 +597,30 @@ This section maps the product design (what users expect to write and the runtime
 
 **Gap 8.2d — Message passing depends on `tryLockReset()` acceptance**: `sendMessage()` and `receiveMessage()` both call `tryLockReset()` first. If `reset()` is in progress, they silently return empty/no-op. A thread blocked in `receiveMessage(true)` that fails `tryLockReset()` returns an empty ScriptValue, which the JS code may not handle. [FIXED: T13 — threadErrorPropagation test validates error propagation on failure]
 
+**Gap 8.2e — Variable semantics: local-by-copy, shared-only-for-C++-objects (historical, Dec 2026)**
+
+Threading works by cloning the script engine via `Utils::copyRecursivelyTo()` (see `copyScriptEngine()` in `scriptEngineWorker.cpp:538-550`). This copies the entire global object — every `var`-declared variable, function reference, and built-in — into a fresh engine for the new thread. The copy semantics depend on value type:
+
+- **Primitives (string, number, bool)**: Value-copied. A `var x = 42;` in the main script becomes a distinct `42` in the cloned engine. Mutations in one engine are invisible in the other — no merge-back mechanism exists.
+
+- **Objects and arrays**: Also copied recursively — `Utils::clone()` at `utils.cpp:26-66` handles arrays, dates, regexps, and plain objects by creating new instances and iterating their properties.
+
+- **QObject references (brick, script, Threading, mailbox, gamepad)**: Shared via `engine->newQObject()`. These are C++ QObject pointers wrapped as JS objects — the same C++ object is accessible from both the original and cloned engine. `brick.motor(M1).setPower(100)` from any thread controls the actual hardware.
+
+- **Functions**: NOT copied across engines (explicit guard at `utils.cpp:30-31`: "Functions can not be copied across script engines"). The cloned engine calls `evalSystemJs()` again to re-register the built-in functions. C++ `registerUserFunction()` pointers are shared via `mAdaptedUserFunctions` (mutex-guarded `QHash`).
+
+- **Message passing**: Fully independent of the global object. `sendMessage/receiveMessage` use `QHash<QString, QQueue<QScriptValue>>` guarded by `QMutex`+`QWaitCondition` — correct cross-thread communication that does not rely on engine cloning.
+
+**Historical context (before Nov 2026 inline-eval fix)**: Users who wrote `Threading.startThread("worker", function() { ... })` from JS found that:
+
+1. **`var` in a thread was effectively thread-local** — each thread's cloned engine had its own copy of globals, so mutations in a thread were invisible to others. This is by design: `copyRecursivelyTo` gives each thread an independent workspace.
+2. **Global vars set before fork were visible at thread start** — they were snapshot-copied into the clone. But changes in either direction (thread modifies a global, or main modifies after fork) never propagated.
+3. **Hardware access worked across threads** — `brick.motor()`, `brick.sensor()`, etc. are shared C++ QObject references. Users controlling motors or reading sensors from spawned threads got the correct behavior because Qt's cross-thread signal/slot (AutoConnection) routes hardware calls to the main thread.
+4. **Simple fork-join for independent computation worked** — users could spawn threads to compute something in isolation and join them, as long as they didn't rely on shared mutable state. No serious crashes were reported in production for JS threading.
+5. **Thread messaging worked** — `sendMessage`/`receiveMessage` with the mutex-guarded queue system was functional for basic inter-thread communication patterns.
+
+The current inline-evaluation fix (Dec 2026) replaces real threading with synchronous evaluation on the main ScriptThread. This eliminates all 3 threading bugs (recursive cloneEngine stack overflow, IIFE syntax error, cross-thread PythonQt crash) and makes `threadForkJoin` pass, but breaks `threadMessaging` and `threadKill` which depend on true concurrency.
+
 ### 8.3 User Story: Hardware Access (brick, sensors, motors)
 
 **User expectation**: A student writes `brick.motor(M1).setPower(100)` or `brick.sensor(A1).read()` from any script context (main thread, sub-thread, direct command) and gets the correct hardware state. The `brick` object is the bridge to all hardware.
