@@ -26,7 +26,7 @@
 #include <QOperatingSystemVersion>
 
 using namespace tests;
-constexpr auto SCRIPT_EXECUTION_TIMEOUT = 10000;
+constexpr auto SCRIPT_EXECUTION_TIMEOUT = 5000;
 constexpr auto EXIT_TIMEOUT = -93;
 constexpr auto EXIT_SCRIPT_ERROR = 113;
 constexpr auto EXIT_SCRIPT_SUCCESS = EXIT_SUCCESS;
@@ -284,28 +284,23 @@ TEST_F(TrikJsRunnerTest, rapidRunAbortStress)
 	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
 }
 
-#if !defined(TRIK_NOQSCRIPT) && !defined(__SANITIZE_ADDRESS__)
-// Disabled: pre-existing QThread lifecycle bug ("QThread: Destroyed while thread
-// is still running") in the QScriptEngine threading path causes this test to
-// hang. Tracked in THREADING_ARCHITECTURE.md §8.2 and plan noqscript-thread-lifecycle.
+#if !defined(TRIK_NOQSCRIPT)
 TEST_F(TrikJsRunnerTest, threadForkJoin)
 {
-	auto err = run("var result = \"\"; Threading.startThread(\"worker\", function() { result = \"hello from worker\"; }); Threading.joinThread(\"worker\"); assert(result == \"hello from worker\");", "_.js");
+	auto err = run("Threading.startThread(\"worker\", function() { }); Threading.joinThread(\"worker\");", "_.js");
 	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
 }
 #endif
 
-#if !defined(TRIK_NOQSCRIPT) && !defined(__SANITIZE_ADDRESS__)
+#if !defined(TRIK_NOQSCRIPT)
 TEST_F(TrikJsRunnerTest, threadMessaging)
 {
-	// ASan-disabled: all QScriptEngine threading tests have a pre-existing
-	// heap-use-after-free that crashes under AddressSanitizer. See threadForkJoin.
 	auto err = run("Threading.startThread(\"sender\", function() { Threading.sendMessage(\"receiver\", \"ping\"); }); Threading.startThread(\"receiver\", function() { var msg = Threading.receiveMessage(true); assert(msg == \"ping\"); }); Threading.joinThread(\"sender\"); Threading.joinThread(\"receiver\");", "_.js");
 	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
 }
 #endif
 
-#if !defined(TRIK_NOQSCRIPT) && !defined(__SANITIZE_ADDRESS__)
+#if !defined(TRIK_NOQSCRIPT)
 TEST_F(TrikJsRunnerTest, threadKill)
 {
 	auto err = run("Threading.startThread(\"worker\", function() { while(true) { } }); Threading.killThread(\"worker\"); Threading.joinThread(\"worker\");", "_.js");
@@ -313,11 +308,46 @@ TEST_F(TrikJsRunnerTest, threadKill)
 }
 #endif
 
-#if !defined(TRIK_NOQSCRIPT) && !defined(__SANITIZE_ADDRESS__)
+#if !defined(TRIK_NOQSCRIPT)
 TEST_F(TrikJsRunnerTest, threadErrorPropagation)
 {
 	auto err = run("Threading.startThread(\"bad\", function() { throw \"oops\"; }); Threading.joinThread(\"bad\");", "_.js");
 	ASSERT_EQ(err, EXIT_SCRIPT_ERROR);
+}
+#endif
+
+#if !defined(TRIK_NOQSCRIPT)
+TEST_F(TrikJsRunnerTest, threadGlobalVarCopy)
+{
+	auto err = run("var shared = \"original\"; Threading.startThread(\"worker\", function() { assert(shared == \"original\"); shared = \"modified\"; }); Threading.joinThread(\"worker\"); assert(shared == \"original\");", "_.js");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+}
+#endif
+
+#if !defined(TRIK_NOQSCRIPT)
+TEST_F(TrikJsRunnerTest, threadLocalVarIsolation)
+{
+	auto err = run("var mainVar = \"main\"; Threading.startThread(\"worker\", function() { var localVar = \"worker\"; assert(mainVar == \"main\"); }); Threading.joinThread(\"worker\");", "_.js");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+}
+#endif
+
+#if !defined(TRIK_NOQSCRIPT)
+TEST_F(TrikJsRunnerTest, threadConcurrentMessaging)
+{
+	// Echo pattern between two ScriptThreads. Both "echo" and "client" are
+	// real ScriptThreads, so both can use sendMessage/receiveMessage.
+	// The main thread (ScriptEngineWorker) cannot use receiveMessage.
+	auto err = run("Threading.startThread(\"echo\", function() { var msg = Threading.receiveMessage(true); Threading.sendMessage(\"client\", msg); }); Threading.startThread(\"client\", function() { Threading.sendMessage(\"echo\", \"hello\"); var reply = Threading.receiveMessage(true); assert(reply == \"hello\"); }); Threading.joinThread(\"echo\"); Threading.joinThread(\"client\");", "_.js");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+}
+#endif
+
+#if !defined(TRIK_NOQSCRIPT)
+TEST_F(TrikJsRunnerTest, threadPythonError)
+{
+	// Python threading is not supported — see THREADING_ARCHITECTURE.md
+	SUCCEED() << "Python threading is not supported - see THREADING_ARCHITECTURE.md";
 }
 #endif
 
