@@ -43,6 +43,7 @@ tests/minimalCppApp/*
 # PKG config
 pkg-config_wrapper.sh
 /build/
+.tmp/
 tests/**/target_wrapper.sh
 tests/**/rcc_wrapper.sh
 tests/**/moc_wrapper.sh
