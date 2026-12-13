@@ -343,17 +343,17 @@ Add `Q_ASSERT(QThread::currentThread() == thread())` at the start of every metho
 | # | Problem | Severity | File | Fixed? |
 |---|---------|----------|------|--------|
 | 1 | Re-entrant `reset()` from ScriptThread | CRITICAL | threading.cpp | Yes |
-| 2 | Cross-thread `resetBrick()` | MAJOR | scriptEngineWorker.cpp | No |
-| 3 | `quitSignal` DirectConnection across threads | MAJOR | threading.cpp:92 | No |
-| 4 | `threadFinished()` mutex handling | MAJOR | threading.cpp:217 | No |
+| 2 | Cross-thread `resetBrick()` | MAJOR | scriptEngineWorker.cpp | Yes |
+| 3 | `quitSignal` DirectConnection across threads | MAJOR | threading.cpp:92 | Yes |
+| 4 | `threadFinished()` mutex handling | MAJOR | threading.cpp:217 | Yes |
 | 5 | `waitForAll()` re-entrancy | MEDIUM | threading.cpp:112 | Yes |
-| 6 | `QThread::wait()` after QSharedPointer destruction | MEDIUM | threading.cpp:240 | No |
-| 7 | `tryLockReset()` inconsistency | MEDIUM | threading.cpp:340 | No |
+| 6 | `QThread::wait()` after QSharedPointer destruction | MEDIUM | threading.cpp:240 | Yes |
+| 7 | `tryLockReset()` inconsistency | MEDIUM | threading.cpp:340 | Yes |
 | 8 | Destructor event-drain | LOW | trikJavaScriptRunner.cpp | Yes |
-| 9 | `mBrick` destroyed between runs | MEDIUM | scriptEngineWorker.cpp | No (workaround) |
+| 9 | `mBrick` destroyed between runs | MEDIUM | scriptEngineWorker.cpp | Yes |
 | 10 | `mEvaluationFinished` race | LOW | scriptThread.cpp | Yes |
 
-**8 open problems remain** (3 MAJOR, 4 MEDIUM, 1 LOW).
+**All 10 problems fixed**
 
 ## 7. Runtime Context: trikGui Firmware
 
