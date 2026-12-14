@@ -709,3 +709,31 @@ TRIK Studio communicates with the robot over TCP (port 8888) via `TrikCommunicat
 **Implication**: The network stop and the GUI stop button run on different threads but invoke the same code path. Both can be in-flight simultaneously. The `mScriptStateMutex` in `ScriptEngineWorker::stopScript()` prevents double-stop, but the `resetBrick()` call in `TrikJavaScriptRunner::abort()` (line 129) runs WITHOUT the mutex held after `stopScript()` returns.
 
 **Gap 8.8 — Network and GUI stop paths race on `resetBrick()`**: After `stopScript()` completes and releases the mutex, both a GUI stop and a network stop could call `resetBrick()` concurrently. `resetBrick()` itself is thread-safe (it re-queues to the worker thread), but calling it twice means two worker-thread invocations of mailbox+brick reset back-to-back, wasting time. [DIAGNOSED: T2 — QLOG_ERROR on wrong-state transitions during concurrent stop paths]
+
+## §9. textInStdOut Signal Relay & macOS Event Delivery
+
+### 9.1 Signal Relay Chain
+
+The `print()` builtin function emits `textInStdOut` to deliver script output to the UI/test layer. The relay crosses thread boundaries:
+
+```
+printFn() [worker thread]
+  → QMetaObject::invokeMethod(script, ..., Qt::QueuedConnection)
+  → ScriptExecutionControl::textInStdOut [main thread]
+  → TrikScriptRunnerInterface::textInStdOut [main thread]
+  → Test/UI: stdout capture
+```
+
+### 9.2 macOS-Specific Event Delivery Issue
+
+On macOS arm64 with Qt 5.15, `QTimer::singleShot(0, ...)` uses CFRunLoop-based timer coalescing that can defer the zero-delay `QMetaCallEvent` past the `completed` signal. On Linux (epoll-based event loop) and Windows (WM_TIMER-based), the zero-timer optimization posts the event synchronously.
+
+**Root cause**: `QTimer::singleShot(0, receiver, lambda)` on macOS creates a CFRunLoop timer. The timer event is not guaranteed to fire before other queued events, specifically the `completed` signal that exits the test's event loop. When `completed` is processed before `textInStdOut`, the `mStdOut` check fails.
+
+**Fix**: Replaced with `QMetaObject::invokeMethod(receiver, lambda, Qt::QueuedConnection)` which directly posts a `QMetaCallEvent` to the receiver's event queue without going through timer infrastructure. This works identically on all platforms.
+
+### 9.3 Test Race Condition
+
+The `directCommandDuringEventDriven` test had an additional race: `scriptRunner().run()` dispatches `doRun` to the worker thread via `Qt::QueuedConnection`. Without waiting for `doRun` to actually execute, `runDirectCommand()` would find `isInEventDrivenMode() == false` and call `stopScript()`, killing the event-driven script before it could set up its timer context.
+
+**Fix**: Wait for `startedScript` signal before sending the direct command, ensuring event-driven mode is active.
