@@ -522,6 +522,9 @@ ScriptEngine *ScriptEngineWorker::createScriptEngine(bool supportThreads)
 	if (mBrick) {
 		if (auto gamepad = mBrick->gamepad()) {
 			engine->globalObject().setProperty("gamepad", engine->newQObject(gamepad));
+#ifdef TRIK_NOQSCRIPT
+			QQmlEngine::setObjectOwnership(gamepad, QQmlEngine::CppOwnership);
+#endif
 		}
 	}
 

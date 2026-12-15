@@ -79,6 +79,19 @@ void Threading::startThread(const QScriptValue &threadId, const QScriptValue &fu
 	startThread(threadId.toString(), clonedEngine, fnScript, true);
 }
 
+#ifdef TRIK_NOQSCRIPT
+void Threading::startThread(const QJSValue &threadId, const QString &functionSource)
+{
+	const QString fnScript = "(" + functionSource + ")()";
+	auto *clonedEngine = cloneEngine(nullptr, fnScript);
+	if (!clonedEngine) {
+		QLOG_ERROR() << "Threading: failed to clone engine for thread" << threadId.toString();
+		return;
+	}
+	startThread(threadId.toString(), clonedEngine, fnScript, true);
+}
+#endif
+
 void Threading::startThread(const QString &threadId, ScriptEngine *engine, const QString &script, bool ownsEngine)
 {
 	QMutexLocker resetMutexLocker(&mResetMutex);
@@ -295,6 +308,7 @@ void Threading::threadFinished(const QString &id)
 	}
 }
 
+#ifndef TRIK_NOQSCRIPT
 void Threading::sendMessage(const QString &threadId, const QScriptValue &message)
 {
 	if (!tryLockReset()) {
@@ -368,9 +382,79 @@ QScriptValue Threading::receiveMessage(bool waitForMessage)
 	return {};
 }
 
+#endif // !TRIK_NOQSCRIPT
+
+#ifdef TRIK_NOQSCRIPT
+void Threading::sendMessage(const QString &threadId, const QJSValue &message)
+{
+	if (!tryLockReset()) {
+		QLOG_WARN() << "Threading: sendMessage skipped for thread" << threadId << "due to reset";
+		return;
+	}
+
+	mMessageMutex.lock();
+	if (!mMessageQueueConditions.contains(threadId)) {
+		mMessageQueueMutexes[threadId] = new QMutex();
+		mMessageQueueConditions[threadId] = new QWaitCondition();
+	}
+
+	mMessageQueues[threadId].enqueue(message.toString());
+	mMessageQueueConditions[threadId]->wakeOne();
+	mMessageMutex.unlock();
+
+	mResetMutex.unlock();
+}
+
+QJSValue Threading::receiveMessage(bool waitForMessage)
+{
+	if (!tryLockReset()) {
+		QLOG_WARN() << "Threading::receiveMessage skipped due to reset";
+		return {};
+	}
+
+	auto *currentThread = qobject_cast<ScriptThread *>(QThread::currentThread());
+	if (!currentThread) {
+		QLOG_ERROR() << "Threading: receiveMessage called from non-ScriptThread";
+		return {};
+	}
+	const QString threadId = currentThread->id();
+	mMessageMutex.lock();
+	if (!mMessageQueueConditions.contains(threadId)) {
+		mMessageQueueMutexes[threadId] = new QMutex();
+		mMessageQueueConditions[threadId] = new QWaitCondition();
+	}
+
+	QMutex *mutex = mMessageQueueMutexes[threadId];
+	QWaitCondition *condition = mMessageQueueConditions[threadId];
+	QQueue<QString> &queue = mMessageQueues[threadId];
+	mMessageMutex.unlock();
+
+	mutex->lock();
+	if (queue.isEmpty()) {
+		mResetMutex.unlock();
+		if (!waitForMessage) {
+			mutex->unlock();
+			return {QString()};
+		}
+
+		condition->wait(mutex);
+	if (!tryLockReset()) {
+		mutex->unlock();
+		return {};
+	}
+	}
+
+	mutex->unlock();
+	QString stored = queue.dequeue();
+	mResetMutex.unlock();
+	return QJSValue(stored);
+}
+
+#endif // TRIK_NOQSCRIPT
+
 void Threading::killThread(const QString &threadId)
 {
-	if (!tryAcquireReset()) {
+	if (!tryLockReset()) {
 		QLOG_WARN() << "Threading: killThread skipped for thread" << threadId << "due to reset";
 		return;
 	}

@@ -46,6 +46,7 @@ void ScriptThread::run()
 	mThreading.releaseThreadInitializationSemaphore();
 	QLOG_INFO() << "Started thread" << this;
 
+#ifndef TRIK_NOQSCRIPT
 	qsrand(QDateTime::currentMSecsSinceEpoch());
 
 	mEngine->evaluate(mScript);
@@ -62,6 +63,19 @@ void ScriptThread::run()
 			QLOG_ERROR() << "Uncaught exception with next backtrace" << backtrace;
 		}
 	} else if (mThreading.inEventDrivenMode()) {
+#else
+	std::srand(static_cast<unsigned>(QDateTime::currentMSecsSinceEpoch()));
+	{
+		QJSValue result = mEngine->evaluate(mScript);
+		if (!mAborted.loadRelaxed() && result.isError()) {
+			mError =
+				tr("Line %1: %2")
+					.arg(QString::number(result.property("lineNumber").toInt()), result.toString());
+			QLOG_ERROR() << "Uncaught exception" << mError;
+		}
+	}
+	if (mThreading.inEventDrivenMode()) {
+#endif
 		QEventLoop loop;
 		connect(this, &ScriptThread::stopRunning, &loop, &QEventLoop::quit, Qt::QueuedConnection);
 		loop.exec();
