@@ -19,14 +19,13 @@
 #include <QtCore/QObject>
 #include <QtCore/QScopedPointer>
 #include <QtCore/QThread>
-#include <QtScript/QScriptEngine>
 
 #ifndef TRIK_NOQSCRIPT
-#include <QtScript/QScriptEngine>
+#	include <QtScript/QScriptEngine>
 using ScriptEngine = QScriptEngine;
 using ScriptValue = QScriptValue;
 #else
-#include <QtQml/QJSEngine>
+#	include <QtQml/QJSEngine>
 using ScriptEngine = QJSEngine;
 using ScriptValue = QJSValue;
 #endif

@@ -16,7 +16,9 @@
 
 #include <QtCore/QEventLoop>
 #include <QtCore/QElapsedTimer>
-#include <QtScript/QScriptValueIterator>
+#ifndef TRIK_NOQSCRIPT
+#	include <QtScript/QScriptValueIterator>
+#endif
 #include <QJsonObject>
 
 #include "scriptEngineWorker.h"
@@ -53,6 +55,7 @@ void Threading::startMainThread(const QString &script)
 	startThread(mMainThreadName, e, needCallMain ? script + "\nmain();" : script);
 }
 
+#ifndef TRIK_NOQSCRIPT
 void Threading::startThread(const QScriptValue &threadId, const QScriptValue &function)
 {
 	// Check if the calling engine is a Python engine — Python threading is not supported.
@@ -78,6 +81,7 @@ void Threading::startThread(const QScriptValue &threadId, const QScriptValue &fu
 	}
 	startThread(threadId.toString(), clonedEngine, fnScript, true);
 }
+#endif
 
 #ifdef TRIK_NOQSCRIPT
 void Threading::startThread(const QJSValue &threadId, const QString &functionSource)
@@ -438,10 +442,10 @@ QJSValue Threading::receiveMessage(bool waitForMessage)
 		}
 
 		condition->wait(mutex);
-	if (!tryLockReset()) {
-		mutex->unlock();
-		return {};
-	}
+		if (!tryLockReset()) {
+			mutex->unlock();
+			return {};
+		}
 	}
 
 	mutex->unlock();

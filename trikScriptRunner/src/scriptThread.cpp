@@ -17,7 +17,9 @@
 #include <QtCore/QEventLoop>
 #include <QtCore/QDateTime>
 #include <QtCore/QRandomGenerator>
-#include <QScriptValueIterator>
+#ifndef TRIK_NOQSCRIPT
+#	include <QScriptValueIterator>
+#endif
 #include <QJsonObject>
 
 #include "threading.h"
@@ -94,7 +96,9 @@ void ScriptThread::abort()
 	if (mEvaluationFinished.loadRelaxed()) {
 		QLOG_WARN() << "ScriptThread::abort() called but evaluation already finished for thread" << mId;
 	} else if (isEvaluating()) {
+#ifndef TRIK_NOQSCRIPT
 		mEngine->abortEvaluation();
+#endif
 	} else {
 		QLOG_WARN() << "ScriptThread::abort() called but engine is not evaluating for thread" << mId;
 	}
@@ -113,9 +117,14 @@ QString ScriptThread::error() const
 
 bool ScriptThread::isEvaluating() const
 {
+#ifndef TRIK_NOQSCRIPT
 	return mEngine && mEngine->isEvaluating();
+#else
+	return false;
+#endif
 }
 
+#ifndef TRIK_NOQSCRIPT
 void ScriptThread::onGetVariables(const QString &propertyName)
 {
 	if (mEngine != nullptr) {
@@ -128,3 +137,4 @@ void ScriptThread::onGetVariables(const QString &propertyName)
 		Q_EMIT variablesReady(json);
 	}
 }
+#endif

@@ -268,13 +268,13 @@ TEST_F(TrikPyRunnerTest, directCommandDuringEventDriven)
 TEST_F(TrikPyRunnerTest, scriptWaitQuit)
 {
 	const QString test = "import time\n"
-		"timeout=%1\n"
-		"t = time.time()\n"
-		"script.wait(timeout)\n"
-		"e = time.time()\n"
-		"elapsed = int((e - t) * 1000)\n"
-		"print('Elapsed', elapsed, 'ms with expected', timeout, 'ms')\n"
-		"script.quit()\n";
+			     "timeout=%1\n"
+			     "t = time.time()\n"
+			     "script.wait(timeout)\n"
+			     "e = time.time()\n"
+			     "elapsed = int((e - t) * 1000)\n"
+			     "print('Elapsed', elapsed, 'ms with expected', timeout, 'ms')\n"
+			     "script.quit()\n";
 
 	for (auto &&t : {1000, 500, 200, 100, 50, 20, 10, 5, 3, 0}) {
 		auto err = runDirectCommandAndWaitForQuit(test.arg(t));

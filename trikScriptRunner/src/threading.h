@@ -20,10 +20,12 @@
 #include <QtCore/QWaitCondition>
 #include <QtCore/QSet>
 
-#include <QtScript/QScriptEngine>
+#ifndef TRIK_NOQSCRIPT
+#	include <QtScript/QScriptEngine>
+#endif
 
 #ifdef TRIK_NOQSCRIPT
-#include <QtQml/QJSValue>
+#	include <QtQml/QJSValue>
 #endif
 
 #include <QSemaphore>
@@ -52,7 +54,9 @@ public:
 
 	/// Starts a thread with given threadId.
 	/// @param function - a thread routine
+#ifndef TRIK_NOQSCRIPT
 	Q_INVOKABLE void startThread(const QScriptValue &threadId, const QScriptValue &function);
+#endif
 
 #ifdef TRIK_NOQSCRIPT
 	/// Starts a thread with given threadId.
@@ -63,14 +67,16 @@ public:
 	/// Joins a thread with given threadId. Does nothing if there is no thread with such id.
 	Q_INVOKABLE void joinThread(const QString &threadId);
 
+#ifndef TRIK_NOQSCRIPT
 	/// Sends message to a mailbox with given threadId, even if such thread does not exist.
 	/// The message can be accessed in the future by any thread with the same threadId.
 	Q_INVOKABLE void sendMessage(const QString &threadId, const QScriptValue &message);
 
 	/// Designed to be called from a thread receiving a message.
 	Q_INVOKABLE QScriptValue receiveMessage(bool waitForMessage = true);
+#endif
 
-	#ifdef TRIK_NOQSCRIPT
+#ifdef TRIK_NOQSCRIPT
 	/// Sends message to a mailbox with given threadId, even if such thread does not exist.
 	/// The message can be accessed in the future by any thread with the same threadId.
 	Q_INVOKABLE void sendMessage(const QString &threadId, const QJSValue &message);
