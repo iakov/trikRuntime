@@ -87,13 +87,18 @@ int TrikPyRunnerTest::runDirectCommandAndWaitForQuit(const QString &script)
 
 int TrikPyRunnerTest::runFromFile(const QString &fileName)
 {
-	auto fileContents = trikKernel::FileUtils::readFromFile("data/" + fileName);
+	try {
+		auto fileContents = trikKernel::FileUtils::readFromFile(":/data/" + fileName);
 
 #ifdef Q_OS_WIN
-	fileContents = fileContents.replace("&&", ";");
+		fileContents = fileContents.replace("&&", ";");
 #endif
 
-	return run(fileContents);
+		return run(fileContents);
+	} catch (trikKernel::TrikRuntimeException &e) {
+		std::cout << e.what() << std::endl;
+		return EXIT_SCRIPT_ERROR;
+	}
 }
 
 trikScriptRunner::TrikScriptRunner &TrikPyRunnerTest::scriptRunner()
@@ -203,7 +208,7 @@ TEST_F(TrikPyRunnerTest, brickPropertyAndVectorArgument)
 	ASSERT_EQ(exitCode, EXIT_SCRIPT_SUCCESS);
 }
 
-TEST_F(TrikPyRunnerTest, DISABLED_fileTestPy)
+TEST_F(TrikPyRunnerTest, fileTestPy)
 {
 	auto err = runFromFile("file-test.py");
 	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
@@ -218,5 +223,68 @@ TEST_F(TrikPyRunnerTest, scriptExecutionControl)
 TEST_F(TrikPyRunnerTest, globalFunction)
 {
 	auto exitCode = run("script.getPhoto(\"imitationCameraPort\")");
+	ASSERT_EQ(exitCode, EXIT_SCRIPT_SUCCESS);
+}
+
+TEST_F(TrikPyRunnerTest, rapidRunAbortStress)
+{
+	for (int i = 0; i < 10; ++i) {
+		scriptRunner().run("script.wait(50);", "_.py");
+		tests::utils::Wait::wait(20);
+		scriptRunner().abort();
+	}
+	auto err = run("1+1");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+}
+
+TEST_F(TrikPyRunnerTest, abortDuringWait)
+{
+	QTimer::singleShot(500, &scriptRunner(), &trikScriptRunner::TrikScriptRunnerInterface::abort);
+	auto err = run("script.wait(30000);");
+	ASSERT_NE(err, EXIT_TIMEOUT);
+}
+
+TEST_F(TrikPyRunnerTest, twoProgramsTest)
+{
+	scriptRunner().run("script.wait(500);", "_.py");
+	tests::utils::Wait::wait(100);
+	scriptRunner().run("script.wait(500);", "_.py");
+	tests::utils::Wait::wait(600);
+}
+
+TEST_F(TrikPyRunnerTest, directCommandDuringEventDriven)
+{
+	QEventLoop started;
+	QObject::connect(&scriptRunner(), &trikScriptRunner::TrikScriptRunnerInterface::startedScript, &started,
+		[&started](const QString &, int) { started.quit(); }, Qt::QueuedConnection);
+	scriptRunner().run("script.repeat(100, lambda: None);", "_.py");
+	started.exec();
+	tests::utils::Wait::wait(50);
+	auto err = runDirectCommandAndWaitForQuit("print('direct'); script.quit();");
+	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
+	ASSERT_TRUE(mStdOut.contains("direct"));
+}
+
+TEST_F(TrikPyRunnerTest, scriptWaitQuit)
+{
+	const QString test = "import time\n"
+		"timeout=%1\n"
+		"t = time.time()\n"
+		"script.wait(timeout)\n"
+		"e = time.time()\n"
+		"elapsed = int((e - t) * 1000)\n"
+		"print('Elapsed', elapsed, 'ms with expected', timeout, 'ms')\n"
+		"script.quit()\n";
+
+	for (auto &&t : {1000, 500, 200, 100, 50, 20, 10, 5, 3, 0}) {
+		auto err = runDirectCommandAndWaitForQuit(test.arg(t));
+		EXPECT_EQ(err, EXIT_SCRIPT_SUCCESS);
+		mStdOut.clear();
+	}
+}
+
+TEST_F(TrikPyRunnerTest, directCommandThatQuitsImmediately)
+{
+	auto exitCode = runDirectCommandAndWaitForQuit("script.quit()");
 	ASSERT_EQ(exitCode, EXIT_SCRIPT_SUCCESS);
 }

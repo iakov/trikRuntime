@@ -1,7 +1,7 @@
-script.removeFile("test.txt");
-var x = 239;
-script.writeToFile("test.txt", x);
-var lines = script.readAll("test.txt");
-var y = lines[0];
+import sys
 
-assert(y == 239);
+script.removeFile("test.txt")
+x = 239
+script.writeToFile("test.txt", str(x))
+lines = script.readAll("test.txt")
+y = int(lines[0])

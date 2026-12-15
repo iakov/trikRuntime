@@ -26,6 +26,8 @@ OTHER_FILES += \
 implementationIncludes(trikKernel trikControl trikScriptRunner trikNetwork tests/testUtils)
 links(trikKernel trikControl trikScriptRunner trikNetwork trikHal testUtils)
 
+RESOURCES += $${TARGET}.qrc
+
 copyToDestdir($$PWD/data/, now)
 
 #DISTFILES += \
