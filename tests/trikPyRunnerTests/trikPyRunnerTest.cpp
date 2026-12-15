@@ -72,14 +72,19 @@ int TrikPyRunnerTest::run(const QString &script)
 
 int TrikPyRunnerTest::runDirectCommandAndWaitForQuit(const QString &script)
 {
+	// Drain any stale completed signals from previously running scripts
+	QCoreApplication::processEvents();
+
 	QEventLoop l;
-	QObject::connect(&*mScriptRunner, &trikScriptRunner::TrikScriptRunnerInterface::completed, &l,
+	auto conn = QObject::connect(&*mScriptRunner,
+		&trikScriptRunner::TrikScriptRunnerInterface::completed, &l,
 		[&l](const QString &e) {
 		l.exit(e.isEmpty() ? EXIT_SCRIPT_SUCCESS : (qDebug() << e, EXIT_SCRIPT_ERROR));
-	}, Qt::QueuedConnection); // prevent `exit` before `exec` via QueuedConnection
+	}, Qt::QueuedConnection);
 	mStdOut.clear();
 	mScriptRunner->runDirectCommand(script);
 	auto code = l.exec();
+	QObject::disconnect(conn);
 	QCoreApplication::processEvents(); // dispatch events for print/stdout
 	std::cout << mStdOut.toStdString() << std::endl;
 	return code;
