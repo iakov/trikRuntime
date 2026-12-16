@@ -88,3 +88,5 @@ for i in aliases:
 
 gamepad = brick.gamepad()
 getPhoto = script.getPhoto
+script.repeat = lambda ms, f: script.timer(ms).timeout.connect(f)
+
