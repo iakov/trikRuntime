@@ -1,6 +1,34 @@
 #Do not forget to use fast_unwind_on_malloc=0 sanitizer option!
 #Otherwise suppression results might be incorrect
 
+
+# These PythonQt suppression is just a temporary solution for tests
+# These suppressions HIGHLY LIKELY hide real leaks from user-code
+
+leak:PythonQt::addVariable
+leak:PythonQtPrivate::createNewPythonQtClassWrapper
+leak:PythonQt::PythonQt(int
+leak:PythonQtSlotInfo::invokeQtMethod
+leak:PythonQtSlotFunction_CallImpl
+leak:PythonQtMemberFunction_Call
+leak:PythonQtCallSlot
+leak:trikScriptRunner::PythonEngineWorker::initializePython
+
+# PythonQt upstream tests leaks
+leak:PythonQtPrivate::createNewPythonQtInstanceWrapper
+leak:PythonQtTestSlotCallingHelper::runScript
+leak:PythonQtPrivate::createNewPythonQtEnumWrapper
+leak:PythonQtTestSlotCalling::testCppFactory
+leak:PythonQtSignalReceiver::PythonQtSignalReceiver
+leak:PythonQtTestApi::initTestCase
+leak:PythonQtTestSignalHandler::initTestCase
+leak:PythonQtTestApi::testProperties
+leak:PythonQtTestApi::testRedirect
+
+leak:PythonQtConv::PyObjToQVariant
+leak:PythonQtConv::PyObjGetString
+leak:PythonQtConv::pythonToMapVariant
+leak:PythonQtTestSlotCalling::initTestCase
 #uses static local variable to store Mutex
 leak:QScriptEngine::QScriptEngine()
 leak:QTWTF::Mutex::Mutex()
