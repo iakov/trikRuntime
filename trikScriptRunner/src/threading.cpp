@@ -255,11 +255,22 @@ void Threading::reset()
 		}
 	}
 
-	// Ensure all threads have actually stopped before mThreads is destroyed.
-	for (auto &&thread : mThreads) {
-		if (thread->isRunning()) {
-			if (!thread->wait(5000)) {
-				QLOG_WARN() << "Threading: thread" << thread->id() << "did not finish within 5000ms";
+	// Ensure all threads have actually stopped and are removed from mThreads.
+	// Any threads remaining after the event loop were not processed by
+	// threadFinished() — take ownership and wait for them here.
+	{
+		QMutexLocker locker(&mThreadsMutex);
+		auto threads = std::move(mThreads);
+		mFinishedThreads.clear();
+		locker.unlock();
+		for (auto &&thread : threads) {
+			if (thread->isRunning()) {
+				if (!thread->wait(5000)) {
+					QLOG_WARN() << "Threading: thread" << thread->id()
+						    << "did not finish within 5000ms - terminating";
+					thread->terminate();
+					thread->wait();
+				}
 			}
 		}
 	}
