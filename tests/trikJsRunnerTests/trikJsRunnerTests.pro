@@ -15,9 +15,9 @@
 include(../common.pri)
 
 !trik_noqscript {
-	QT += script
+	QT += script network
 } else {
-	QT += qml
+	QT += qml network
 }
 
 HEADERS += \
