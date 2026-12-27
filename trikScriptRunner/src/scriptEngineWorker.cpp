@@ -562,7 +562,7 @@ ScriptEngine *ScriptEngineWorker::createScriptEngine(bool supportThreads)
 #endif
 	{
 		QMutexLocker locker(&mScriptEnginesMutex);
-	mScriptEngines[QThread::currentThreadId()] = engine;
+		mScriptEngines[QThread::currentThreadId()] = engine;
 	}
 #ifdef TRIK_NOQSCRIPT
 	// Prevent QJSEngine from deleting the worker during engine destruction.

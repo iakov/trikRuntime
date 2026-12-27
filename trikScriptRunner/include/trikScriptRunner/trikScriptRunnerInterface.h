@@ -81,10 +81,14 @@ using ScriptFunctionSignature = std::function<ScriptValue(ScriptValue, const QVe
 #	define OPTIONAL_DEVICES(TEMPLATE)
 #endif
 
-#define REGISTER_METATYPE(TYPE) do {\
-	auto cn = QByteArray(TYPE::staticMetaObject.className()) + '*'; \
-	qRegisterMetaType<TYPE *>(cn); \
-	if ( cn != #TYPE "*" ) { qRegisterMetaType<TYPE *>(#TYPE "*"); } } while (false);
+#define REGISTER_METATYPE(TYPE) \
+	do { \
+		auto cn = QByteArray(TYPE::staticMetaObject.className()) + '*'; \
+		qRegisterMetaType<TYPE *>(cn); \
+		if (cn != #TYPE "*") { \
+			qRegisterMetaType<TYPE *>(#TYPE "*"); \
+		} \
+	} while (false);
 
 /// Here we define a convenient template that registers all devices used in trik.
 /// When creating a new device(interface), you should append it to this list.
