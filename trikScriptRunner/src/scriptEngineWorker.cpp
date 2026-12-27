@@ -554,8 +554,12 @@ ScriptEngine *ScriptEngineWorker::createScriptEngine(bool supportThreads)
 	qScriptRegisterSequenceMetaType<QStringList>(engine);
 	qScriptRegisterSequenceMetaType<QVector<uint8_t>>(engine);
 #else
-	mScriptEngines[QThread::currentThreadId()] = engine;
-	sEngineForThread = engine;
+#endif
+	{
+		QMutexLocker locker(&mScriptEnginesMutex);
+		mScriptEngines[QThread::currentThreadId()] = engine;
+	}
+#ifdef TRIK_NOQSCRIPT
 	// Prevent QJSEngine from deleting the worker during engine destruction.
 	// QJSEngine::newQObject() takes JS ownership by default.
 	QQmlEngine::setObjectOwnership(this, QQmlEngine::CppOwnership);
