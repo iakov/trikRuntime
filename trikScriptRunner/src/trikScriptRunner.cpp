@@ -42,6 +42,7 @@ TrikScriptRunner::TrikScriptRunner(trikControl::BrickInterface &brick, trikNetwo
 	: mBrick(brick)
 	, mMailbox(mailbox)
 	, mScriptControl(scriptControl)
+	, mVariablesServer(new TrikVariablesServer())
 	, mLastRunner(ScriptType::JAVASCRIPT)
 {
 	mScriptRunnerArray.resize(to_underlying(ScriptType::Size));
@@ -132,7 +133,7 @@ TrikScriptRunnerInterface *TrikScriptRunner::fetchRunner(ScriptType stype)
 		switch (stype) {
 		case ScriptType::JAVASCRIPT:
 			QSharedPointer<TrikScriptRunnerInterface>(
-				new TrikJavaScriptRunner(&mBrick, mMailbox, mScriptControl))
+				new TrikJavaScriptRunner(&mBrick, mMailbox, mScriptControl, mVariablesServer.data()))
 				.swap(cell);
 			break;
 #ifndef TRIK_NOPYTHON

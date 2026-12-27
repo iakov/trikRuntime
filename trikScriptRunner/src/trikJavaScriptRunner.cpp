@@ -27,11 +27,10 @@
 using namespace trikScriptRunner;
 
 TrikJavaScriptRunner::TrikJavaScriptRunner(trikControl::BrickInterface *brick, trikNetwork::MailboxInterface *mailbox,
-	TrikScriptControlInterface *scriptControl)
+	TrikScriptControlInterface *scriptControl, TrikVariablesServer *variablesServer)
 	: mScriptController(scriptControl)
 	, mScriptEngineWorker(new ScriptEngineWorker(brick, mailbox, mScriptController))
 	, mMaxScriptId(0)
-	, mVariablesServer(new TrikVariablesServer())
 {
 	mScriptEngineWorker->moveToThread(&mWorkerThread);
 
@@ -42,9 +41,9 @@ TrikJavaScriptRunner::TrikJavaScriptRunner(trikControl::BrickInterface *brick, t
 	connect(mScriptController, &TrikScriptControlInterface::textInStdOut, this,
 		&TrikJavaScriptRunner::textInStdOut);
 
-	connect(mVariablesServer.data(), &TrikVariablesServer::getVariables, mScriptEngineWorker,
+	connect(variablesServer, &TrikVariablesServer::getVariables, mScriptEngineWorker,
 		&ScriptEngineWorker::getVariables);
-	connect(mScriptEngineWorker, &ScriptEngineWorker::variablesReady, mVariablesServer.data(),
+	connect(mScriptEngineWorker, &ScriptEngineWorker::variablesReady, variablesServer,
 		&TrikVariablesServer::sendHTTPResponse);
 
 	QLOG_INFO() << "Starting TrikJavaScriptRunner worker thread" << &mWorkerThread;

@@ -16,6 +16,7 @@
 
 #include "trikScriptControlInterface.h"
 #include "trikScriptRunnerInterface.h"
+#include "trikVariablesServer.h"
 #include <QtCore/QFileInfo>
 #include <QtCore/QMutex>
 #include <QtCore/QScopedPointer>
@@ -85,6 +86,7 @@ private:
 	QPointer<TrikScriptControlInterface> mScriptControl;
 	std::vector<QSharedPointer<TrikScriptRunnerInterface>> mScriptRunnerArray;
 	ScriptType mLastRunner;
+	QScopedPointer<TrikVariablesServer> mVariablesServer;
 };
 
 }

@@ -42,7 +42,7 @@ public:
 	/// @param brick - reference to trikControl::Brick instance.
 	/// @param mailbox - mailbox object used to communicate with other robots.
 	TrikJavaScriptRunner(trikControl::BrickInterface *brick, trikNetwork::MailboxInterface *mailbox,
-		TrikScriptControlInterface *scriptControl);
+		TrikScriptControlInterface *scriptControl, TrikVariablesServer *variablesServer);
 
 	~TrikJavaScriptRunner() override;
 
@@ -76,7 +76,6 @@ private:
 	int mMaxScriptId;
 
 	QHash<int, QString> mScriptFileNames;
-	QScopedPointer<TrikVariablesServer> mVariablesServer;
 	QAtomicInt mFinishing {0};
 };
 
