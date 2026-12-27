@@ -32,6 +32,38 @@
 #include <trikKernel/exceptions/malformedConfigException.h>
 #include <trikKernel/timeVal.h>
 
+#ifndef TRIK_NOQSCRIPT
+
+template<typename T>
+T *qjsOwned(T *ptr)
+{
+	return ptr;
+}
+
+#else
+
+#	include <QtQml/QQmlEngine>
+
+#	if defined(__clang__)
+#		pragma GCC diagnostic push
+#		pragma GCC diagnostic ignored "-Wtemplate-body"
+#	endif
+
+template<typename T>
+T *qjsOwned(T *ptr)
+{
+	if (ptr) {
+		QQmlEngine::setObjectOwnership(ptr, QQmlEngine::CppOwnership);
+	}
+	return ptr;
+}
+
+#	if defined(__clang__)
+#		pragma GCC diagnostic pop
+#	endif
+
+#endif
+
 #include "analogSensor.h"
 #include "battery.h"
 #include "colorSensor.h"
@@ -551,9 +583,9 @@ void Brick::stop()
 MotorInterface *Brick::motor(const QString &port)
 {
 	if (mPowerMotors.contains(port)) {
-		return mPowerMotors[port];
+		return qjsOwned(mPowerMotors[port]);
 	} else if (mServoMotors.contains(port)) {
-		return mServoMotors[port];
+		return qjsOwned(mServoMotors[port]);
 	} else {
 		return nullptr;
 	}
@@ -561,17 +593,17 @@ MotorInterface *Brick::motor(const QString &port)
 
 PwmCaptureInterface *Brick::pwmCapture(const QString &port)
 {
-	return mPwmCaptures.value(port, nullptr);
+	return qjsOwned(mPwmCaptures.value(port, nullptr));
 }
 
 SensorInterface *Brick::sensor(const QString &port)
 {
 	if (mAnalogSensors.contains(port)) {
-		return mAnalogSensors[port];
+		return qjsOwned(mAnalogSensors[port]);
 	} else if (mDigitalSensors.contains(port)) {
-		return mDigitalSensors[port];
+		return qjsOwned(mDigitalSensors[port]);
 	} else if (mRangeSensors.contains(port)) {
-		return mRangeSensors[port];
+		return qjsOwned(mRangeSensors[port]);
 	} else {
 		return nullptr;
 	}
@@ -581,7 +613,7 @@ LidarInterface *Brick::lidar()
 {
 	auto port = "lidarPort";
 	if (mLidars.contains(port)) {
-		return mLidars[port];
+		return qjsOwned(mLidars[port]);
 	} else {
 		return nullptr;
 	}
@@ -626,22 +658,22 @@ QStringList Brick::sensorPorts(SensorInterface::Type type) const
 
 EncoderInterface *Brick::encoder(const QString &port)
 {
-	return mEncoders.value(port, nullptr);
+	return qjsOwned(mEncoders.value(port, nullptr));
 }
 
 BatteryInterface *Brick::battery()
 {
-	return mBattery.data();
+	return qjsOwned(mBattery.data());
 }
 
 VectorSensorInterface *Brick::accelerometer()
 {
-	return mAccelerometer.data();
+	return qjsOwned(mAccelerometer.data());
 }
 
 GyroSensorInterface *Brick::gyroscope()
 {
-	return mGyroscope.data();
+	return qjsOwned(mGyroscope.data());
 }
 
 LineSensorInterface *Brick::lineSensor(const QString &port)
@@ -715,12 +747,12 @@ QVector<uint8_t> Brick::getStillImage(const QString &port)
 
 SoundSensorInterface *Brick::soundSensor(const QString &port)
 {
-	return mSoundSensors.contains(port) ? mSoundSensors[port] : nullptr;
+	return qjsOwned(mSoundSensors.contains(port) ? mSoundSensors[port] : nullptr);
 }
 
 KeysInterface *Brick::keys()
 {
-	return mKeys.data();
+	return qjsOwned(mKeys.data());
 }
 
 QStringList Brick::encoderPorts() const
@@ -730,22 +762,22 @@ QStringList Brick::encoderPorts() const
 
 DisplayInterface *Brick::display()
 {
-	return mDisplay.data();
+	return qjsOwned(mDisplay.data());
 }
 
 LedInterface *Brick::led()
 {
-	return mLed.data();
+	return qjsOwned(mLed.data());
 }
 
 GamepadInterface *Brick::gamepad()
 {
-	return mGamepad.data();
+	return qjsOwned(mGamepad.data());
 }
 
 trikControl::FifoInterface *Brick::fifo(const QString &port)
 {
-	return mFifos[port];
+	return qjsOwned(mFifos[port]);
 }
 
 MarkerInterface *Brick::marker()
@@ -755,7 +787,7 @@ MarkerInterface *Brick::marker()
 
 IrCameraInterface *Brick::irCamera()
 {
-	return mIrCamera.data();
+	return qjsOwned(mIrCamera.data());
 }
 
 EventDeviceInterface *Brick::eventDevice(const QString &deviceFile)

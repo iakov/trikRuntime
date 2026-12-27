@@ -122,52 +122,21 @@ static QScriptValue print(QScriptContext *context, QScriptEngine *engine)
 }
 
 #else // TRIK_NOQSCRIPT — QJSEngine builtins
-// In QJSEngine path, builtins use sEngineForThread set by trikDispatch.
+// In QJSEngine path, builtins look up the engine from the per-thread hash.
 
-static ScriptValue includeFn(ScriptValue /*thisObj*/, const QVector<ScriptValue> &args)
-{
-	const auto &filename = args[0].toString();
-	auto *engine = ScriptEngineWorker::currentEngineForThread();
-	if (!engine) {
-		return ScriptValue();
-	}
-	auto *worker =
-		dynamic_cast<ScriptEngineWorker *>(engine->globalObject().property(scriptEngineWorkerName).toQObject());
-	if (worker) {
-		worker->evalInclude(filename, engine);
-	}
-	return ScriptValue();
-}
-
-static ScriptValue printFn(ScriptValue /*thisObj*/, const QVector<ScriptValue> &args)
-{
-	QString result;
-	result.reserve(100000);
-	for (const auto &arg : args) {
-		result.append(arg.toString());
-	}
-	auto *engine = ScriptEngineWorker::currentEngineForThread();
-	if (engine) {
-		auto scriptVal = engine->globalObject().property("script");
-		if (auto script = qobject_cast<TrikScriptControlInterface *>(scriptVal.toQObject())) {
-			result.append('\n');
-			QMetaObject::invokeMethod(script, [script, result]() { Q_EMIT script->textInStdOut(result); },
-				Qt::QueuedConnection);
-			script->wait(0);
-		}
-	}
-	return ScriptValue();
-}
 #endif // TRIK_NOQSCRIPT
 
-#ifdef TRIK_NOQSCRIPT
-thread_local ScriptEngine *ScriptEngineWorker::sEngineForThread = nullptr;
-
-ScriptEngine *ScriptEngineWorker::currentEngineForThread()
+ScriptEngine *ScriptEngineWorker::engineForThread()
 {
-	return sEngineForThread;
+	QMutexLocker locker(&mScriptEnginesMutex);
+	return mScriptEngines.value(QThread::currentThreadId()).data();
 }
-#endif
+
+void ScriptEngineWorker::registerEngineForCurrentThread(ScriptEngine *engine)
+{
+	QMutexLocker locker(&mScriptEnginesMutex);
+	mScriptEngines[QThread::currentThreadId()] = engine;
+}
 
 ScriptEngineWorker::ScriptEngineWorker(trikControl::BrickInterface *brick, trikNetwork::MailboxInterface *mailbox,
 	TrikScriptControlInterface *scriptControl)
@@ -185,8 +154,41 @@ ScriptEngineWorker::ScriptEngineWorker(trikControl::BrickInterface *brick, trikN
 	// QJSEngine builtins registered as ScriptFunctionSignature lambdas.
 	{
 		QMutexLocker locker(&mAdaptedFunctionsMutex);
-		mAdaptedUserFunctions["print"] = std::make_shared<ScriptFunctionSignature>(printFn);
-		mAdaptedUserFunctions["include"] = std::make_shared<ScriptFunctionSignature>(includeFn);
+		mAdaptedUserFunctions["print"] = std::make_shared<ScriptFunctionSignature>(
+			[this](ScriptValue /*thisObj*/, const QVector<ScriptValue> &args) -> ScriptValue {
+			auto *engine = engineForThread();
+			if (!engine) {
+				return ScriptValue();
+			}
+			QString result;
+			result.reserve(100000);
+			for (const auto &arg : args) {
+				result.append(arg.toString());
+			}
+			auto scriptVal = engine->globalObject().property("script");
+			if (auto script = qobject_cast<TrikScriptControlInterface *>(scriptVal.toQObject())) {
+				result.append('\n');
+				QMetaObject::invokeMethod(script, [script, result]() {
+					Q_EMIT script->textInStdOut(result);
+				}, Qt::QueuedConnection);
+				script->wait(0);
+			}
+			return ScriptValue();
+		});
+		mAdaptedUserFunctions["include"] = std::make_shared<ScriptFunctionSignature>(
+			[this](ScriptValue /*thisObj*/, const QVector<ScriptValue> &args) -> ScriptValue {
+			auto *engine = engineForThread();
+			if (!engine) {
+				return ScriptValue();
+			}
+			const auto &filename = args[0].toString();
+			auto *worker = dynamic_cast<ScriptEngineWorker *>(
+				engine->globalObject().property(scriptEngineWorkerName).toQObject());
+			if (worker) {
+				worker->evalInclude(filename, engine);
+			}
+			return ScriptValue();
+		});
 	}
 #endif
 
@@ -443,6 +445,9 @@ void ScriptEngineWorker::doRunDirect(const QString &command, int scriptId)
 			const bool success = msg.isEmpty();
 			QLOG_INFO() << "[ScriptRunner] Script completed: success=" << success
 				    << " duration=" << durationMs << "ms";
+			// Flush pending events from script evaluation (e.g., queued textInStdOut)
+			// before signaling completion, so signal receivers see all side effects.
+			QCoreApplication::sendPostedEvents(nullptr, QEvent::MetaCall);
 			Q_EMIT completed(msg, mScriptId);
 		}
 	}
@@ -554,28 +559,39 @@ ScriptEngine *ScriptEngineWorker::createScriptEngine(bool supportThreads)
 	qScriptRegisterSequenceMetaType<QStringList>(engine);
 	qScriptRegisterSequenceMetaType<QVector<uint8_t>>(engine);
 #else
+#endif
+	{
+		QMutexLocker locker(&mScriptEnginesMutex);
 	mScriptEngines[QThread::currentThreadId()] = engine;
-	sEngineForThread = engine;
+	}
+#ifdef TRIK_NOQSCRIPT
 	// Prevent QJSEngine from deleting the worker during engine destruction.
 	// QJSEngine::newQObject() takes JS ownership by default.
 	QQmlEngine::setObjectOwnership(this, QQmlEngine::CppOwnership);
-	// Prevent QJSEngine from deleting the brick — Controller owns it.
 	if (mBrick) {
 		QQmlEngine::setObjectOwnership(mBrick, QQmlEngine::CppOwnership);
 	}
+	QQmlEngine::setObjectOwnership(mScriptControl, QQmlEngine::CppOwnership);
 #endif
 
-	engine->globalObject().setProperty("brick", engine->newQObject(mBrick));
+	// Use ScriptValue() (undefined on both engines) when mBrick is null.
+	engine->globalObject().setProperty("brick", mBrick ? engine->newQObject(mBrick) : ScriptValue());
 	engine->globalObject().setProperty("script", engine->newQObject(mScriptControl));
 	engine->globalObject().setProperty(scriptEngineWorkerName, engine->newQObject(this));
 	engine->globalObject().setProperty("__trikW", engine->newQObject(this));
 
 	if (mMailbox) {
+#ifdef TRIK_NOQSCRIPT
+		QQmlEngine::setObjectOwnership(mMailbox, QQmlEngine::CppOwnership);
+#endif
 		engine->globalObject().setProperty("mailbox", engine->newQObject(mMailbox));
 	}
 
 	if (mBrick) {
 		if (auto gamepad = mBrick->gamepad()) {
+#ifdef TRIK_NOQSCRIPT
+			QQmlEngine::setObjectOwnership(gamepad, QQmlEngine::CppOwnership);
+#endif
 			engine->globalObject().setProperty("gamepad", engine->newQObject(gamepad));
 		}
 	}
@@ -598,7 +614,23 @@ ScriptEngine *ScriptEngineWorker::createScriptEngine(bool supportThreads)
 
 ScriptEngine *ScriptEngineWorker::copyScriptEngine(const ScriptEngine *const original)
 {
+	// createScriptEngine() registers the new engine under the current thread's ID,
+	// overwriting the calling engine's hash entry. Save and restore the original.
+	Qt::HANDLE currentThreadId {};
+	QPointer<ScriptEngine> savedEngine;
+	{
+		QMutexLocker locker(&mScriptEnginesMutex);
+		currentThreadId = QThread::currentThreadId();
+		savedEngine = mScriptEngines.value(currentThreadId);
+	}
+
 	ScriptEngine *const result = createScriptEngine();
+
+	// Restore the calling engine's hash entry so engineForThread() still works.
+	{
+		QMutexLocker locker(&mScriptEnginesMutex);
+		mScriptEngines[currentThreadId] = savedEngine;
+	}
 
 	ScriptValue globalObject = result->globalObject();
 #ifndef TRIK_NOQSCRIPT
@@ -671,11 +703,7 @@ void ScriptEngineWorker::evalSystemJs(ScriptEngine *const engine)
 #endif
 }
 
-#ifndef TRIK_NOQSCRIPT
-QScriptValue ScriptEngineWorker::__trikDispatch(const QString &name, const QScriptValue &argsVal)
-#else
-QJSValue ScriptEngineWorker::__trikDispatch(const QString &name, const QJSValue &argsVal)
-#endif
+ScriptValue ScriptEngineWorker::__trikDispatch(const QString &name, const ScriptValue &argsVal)
 {
 	QMutexLocker locker(&mAdaptedFunctionsMutex);
 	auto it = mAdaptedUserFunctions.find(name);
@@ -688,17 +716,12 @@ QJSValue ScriptEngineWorker::__trikDispatch(const QString &name, const QJSValue 
 	const int len = argsVal.property("length").toInt32();
 #else
 	const int len = argsVal.property("length").toInt();
-	sEngineForThread = mScriptEngines.value(QThread::currentThreadId());
 #endif
 	vec.reserve(len);
 	for (int i = 0; i < len; ++i) {
 		vec.append(argsVal.property(i));
 	}
 	auto result = (**it)({}, vec);
-#ifndef TRIK_NOQSCRIPT
-#else
-	sEngineForThread = nullptr;
-#endif
 	return result;
 }
 

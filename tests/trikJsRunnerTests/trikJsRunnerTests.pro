@@ -14,10 +14,10 @@
 
 include(../common.pri)
 
-!trik_noqscript: QT += script
-trik_noqscript: {
+!trik_noqscript {
+	QT += script
+} else {
 	QT += qml
-	DEFINES += TRIK_NOQSCRIPT
 }
 
 HEADERS += \

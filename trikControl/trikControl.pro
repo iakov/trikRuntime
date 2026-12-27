@@ -201,6 +201,8 @@ DEFINES += TRIKCONTROL_LIBRARY
 }
 
 QT += xml gui multimedia serialport
+trik_noqscript: QT += qml
+
 !greaterThan(QT_MAJOR_VERSION, 5): QT += quick
 
 links(trikRuntimeQsLog trikKernel trikDsp trikHal trik-mlx90640)
