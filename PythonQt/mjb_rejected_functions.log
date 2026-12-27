@@ -321,4 +321,3 @@ Qt::__or__ QIncompatibleFlag
 trikControl::CameraDeviceInterface::status Status
 trikControl::IrCameraInterface::status Status
 ************************************************************************
-

@@ -32,4 +32,3 @@ links(trikKernel trikControl trikScriptRunner trikNetwork trikHal testUtils trik
 
 RESOURCES += $${TARGET}.qrc
 QTQUICK_COMPILER_SKIPPED_RESOURCES += $$RESOURCES
-

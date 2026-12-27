@@ -24,4 +24,3 @@ SOURCES += \
 
 implementationIncludes(trikKernel trikControl trikNetwork tests/testUtils)
 links(trikKernel trikControl trikNetwork trikHal testUtils)
-

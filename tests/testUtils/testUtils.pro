@@ -32,4 +32,4 @@ HEADERS += \
 SOURCES += \
 	$$PWD/src/tcpClientSimulator.cpp \
 	$$PWD/src/wait.cpp \
-	$$PWD/src/eventFilter.cpp \	
+	$$PWD/src/eventFilter.cpp \

@@ -11,7 +11,7 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
-  
+
 jobs:
   ubuntu-latest:
     runs-on: ubuntu-latest
@@ -41,14 +41,14 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-        
+
       - name: Install Qt
         run: |
           sudo apt-get update && sudo apt-get install -y --no-install-recommends \
           make binutils binutils-gold qtscript5-dev qttools5-dev-tools qtmultimedia5-dev libqt5serialport5-dev \
           qtbase5-private-dev qtdeclarative5-dev libqt5svg5-dev \
           qtquickcontrols2-5-dev bear
- 
+
       - name: Ccache
         uses: hendrikmuhs/ccache-action@v1.2.20
         with:
@@ -85,7 +85,7 @@ jobs:
         run: |
             bear -- make -j $(nproc) all
         working-directory: ${{ env.BUILD_DIR }}
-  
+
       - name: Clang-tidy
         uses: cpp-linter/cpp-linter-action@v2.20.0
         id: linter
@@ -98,7 +98,7 @@ jobs:
           extensions: 'c,cpp,cc,cxx'
           extra-args: '-I${{ github.workspace }}/tests/testUtils/include -I${{ github.workspace }}/tests/thirdparty/googletest/googletest/include -I${{ github.workspace }}/tests/thirdparty/googletest/googlemock/include -stdlib=libstdc++'
           ignore-tidy: 'PythonQt/**|mlx90640-library/**|**/generated_cpp/**|trikRos2/**|build/**|tests/**|trikDsp/trik-media-sensors/**|trikDsp/src/dspServer.cpp|trikDsp/src/dspServerImpl.cpp'
-   
+
       - name: Clang-tidy exit
         if: ${{ steps.linter.outputs.checks-failed > 0 }}
         run: exit 1

@@ -48,7 +48,7 @@ proc ShallHaveComment { line previousComment currentSection inClass } {
 
   if { [string compare $currentSection "private"] == 0 || [string compare $currentSection "protected"] == 0 } {
     return 0
-  }  
+  }
 
   if { [regexp {override} $line] } {
     return 0

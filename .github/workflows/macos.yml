@@ -11,7 +11,7 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
-  
+
 jobs:
   macos-15:
     runs-on: macos-15
@@ -36,18 +36,18 @@ jobs:
         with:
           fetch-depth: 1
           submodules: recursive
-          
+
       - name: Setup Python ${{ matrix.python-version }}
         uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-          
+
       - name: Install Qt
         run: "$GITHUB_WORKSPACE/scripts/github/install_Darwin.sh"
         env:
           TRIK_QT_VERSION: ${{ matrix.qt-version }}
           TRIK_PYTHON_VERSION: ${{ matrix.python-version }}
- 
+
       - name: Ccache
         uses: hendrikmuhs/ccache-action@v1.2.20
         with:

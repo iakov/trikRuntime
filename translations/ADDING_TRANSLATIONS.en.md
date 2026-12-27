@@ -37,7 +37,7 @@
   2. Copy the structure from the `trikRuntime_sample.ts` file. Replace `language="en"` with the code of your language (check it [here](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) --- Table, Set 1).
   3. Modify the project code to use translations from the new file. Open the `translations/translations.pro` file in **Qt Creator** and add a line after `TRANSLATIONS +=` with the name of your file:
 ```shell
-        $$PWD/trikRuntime_<language_code>.ts \ 
+        $$PWD/trikRuntime_<language_code>.ts \
 ```
   4. Open the `trikRuntime.pro` file and add a line after `TRANSLATIONS +=` with the name of your file:
 ```shell

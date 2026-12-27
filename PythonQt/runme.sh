@@ -14,7 +14,7 @@ QTDIR="$QTDIR" "$GENERATORPATH" \
   --include-paths="$RUNTIME_ROOT"/trikControl/include:"$RUNTIME_ROOT"/trikKernel/include:"$RUNTIME_ROOT"/trikHal/include \
  "$SCRIPT_DIR"/trikControl_export.h \
  "$SCRIPT_DIR"/typesystem_trikControl.xml > pyqt_generator.log 2>&1
- 
+
 QTDIR="$QTDIR" "$GENERATORPATH" \
   --no-suppress-warnings \
   --output-directory="$RUNTIME_ROOT"/trikScriptRunner/ \

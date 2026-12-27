@@ -20,7 +20,7 @@ include(../global.pri)
 	PythonQtFull.depends += PythonQtCore
 	PythonQtCore.subdir = PythonQt/src
 	PythonQtFull.file = PythonQtFull.pro
-	
+
 	tests {
 		SUBDIRS *= tests
 		tests.subdir += $$PWD/PythonQt/tests

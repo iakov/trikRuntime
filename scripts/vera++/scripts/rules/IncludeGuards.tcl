@@ -19,11 +19,11 @@
 proc checkGuards { fileName } {
   if {![regexp -nocase {.*.h$} $fileName] } { return }
   if {[string match "*/pch.h" $fileName] } { return }
-  set lineCount 1 
+  set lineCount 1
   set guardFound 0
   foreach line [getAllLines $fileName] {
     if {[regexp {^[\t ]*#pragma once[\t\r\n ]*} $line] } {
-      set guardFound 1 
+      set guardFound 1
     }
     if {[regexp {^[\t ]*#ifn?def .*} $line] } {
       set nextLine [getLine $fileName [expr $lineCount + 1]]

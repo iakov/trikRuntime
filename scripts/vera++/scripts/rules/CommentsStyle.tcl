@@ -16,7 +16,7 @@
 
 proc checkComments { fileName } {
   set lineCount 1
-  foreach line [getAllLines $fileName] { 
+  foreach line [getAllLines $fileName] {
     if {[regexp {^[ \t]*//.+} $line]} {
       # check language
       if {[regexp {^[ \t]*//.*[а-яА-Я].*} $line]} {

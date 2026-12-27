@@ -11,7 +11,7 @@ on:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
-  
+
 jobs:
   windows:
     runs-on: windows-latest
@@ -27,7 +27,7 @@ jobs:
       run:
         shell: pwsh #to prevent unexpected Git Bash with wrong MSys DLLs
     steps:
-    
+
       - name: Configure git
         shell: bash
         run: |
@@ -91,7 +91,7 @@ jobs:
 
       - name: Update PATH
         shell: msys2 {0}
-        run: | 
+        run: |
              set -xue
              cygpath -w /usr/bin >> $GITHUB_PATH
              cygpath -w /mingw32/bin >> $GITHUB_PATH

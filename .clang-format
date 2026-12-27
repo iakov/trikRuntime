@@ -16,7 +16,7 @@ BraceWrapping:
     AfterFunction: true
     AfterNamespace: false
     AfterEnum: false
-    AfterCaseLabel: false  
+    AfterCaseLabel: false
     AfterControlStatement: Never
     AfterStruct:     false
     AfterUnion:      false
@@ -137,7 +137,7 @@ StatementAttributeLikeMacros:
 StatementMacros:
   - Q_UNUSED
   - QT_REQUIRE_VERSION
-  
+
 IndentAccessModifiers: false
 IndentExternBlock: AfterExternBlock
 IndentGotoLabels: true

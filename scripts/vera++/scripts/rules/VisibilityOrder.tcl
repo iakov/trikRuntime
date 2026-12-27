@@ -36,22 +36,22 @@ proc checkOrder { fileName } {
       switch -regexp accessModifier {
 	signal:$ {
 	  if {[order $accessModifier $cSSign]} {
-	    report $fileName $lineCount "Invalid order of modifiers" 
-	  } else { 
+	    report $fileName $lineCount "Invalid order of modifiers"
+	  } else {
 	    regexp {(public|private|protected)} $accessModifier cSSign
 	  }
 	}
 	slot:$ {
 	  if {[order $accessModifier $cSSlots]} {
-	    report $fileName $lineCount "Invalid order of modifiers" 
-	  } else { 
+	    report $fileName $lineCount "Invalid order of modifiers"
+	  } else {
 	    regexp {(public|private|protected)} $accessModifier cSSlots
 	  }
 	}
-	default { 
+	default {
 	  if {[order $accessModifier $currentState]} {
-	    report $fileName $lineCount "Invalid order of modifiers" 
-	  } else { 
+	    report $fileName $lineCount "Invalid order of modifiers"
+	  } else {
 	    regexp {(public|private|protected)} $accessModifier currentState
 	  }
 	}
@@ -64,5 +64,3 @@ proc checkOrder { fileName } {
 foreach fileName [getSourceFileNames] {
   checkOrder $fileName
 }
-      
-      

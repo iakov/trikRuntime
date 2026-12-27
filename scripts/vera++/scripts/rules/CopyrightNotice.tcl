@@ -18,9 +18,9 @@
 
 proc checkCopyrightNotice { fileName } {
   set firstLine  [lindex [getAllLines $fileName] 0]
-  set lineCount 1 
+  set lineCount 1
   if {![regexp {^/\* Copyright} $firstLine] } {
-    report $fileName 1 "No copyright notice" 
+    report $fileName 1 "No copyright notice"
   }
 }
 

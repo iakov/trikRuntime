@@ -5,7 +5,7 @@
 scripts/vera++/params
 scripts/.pyenv-*
 *~
-.*.swp 
+.*.swp
 # Compiled Object files
 *.slo
 *.lo

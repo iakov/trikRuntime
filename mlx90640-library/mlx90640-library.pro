@@ -36,4 +36,3 @@ trik_not_brick {
     SOURCES += \
 	$$PWD/mlx90640-library/functions/MLX90640_LINUX_I2C_Driver.cpp
 }
-
