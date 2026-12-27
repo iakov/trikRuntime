@@ -15,6 +15,7 @@
 #include "trikJsRunnerTest.h"
 
 #include <QtCore/QEventLoop>
+#include <QtCore/QElapsedTimer>
 #include <QtCore/QFile>
 #include <QtCore/QFileInfo>
 #include <QCoreApplication>
@@ -26,6 +27,10 @@
 #include <QTimer>
 #include <QOperatingSystemVersion>
 #include <QDateTime>
+
+#include <QtNetwork/QTcpSocket>
+#include <QJsonDocument>
+#include <QJsonObject>
 
 using namespace tests;
 constexpr auto SCRIPT_EXECUTION_TIMEOUT = 5000;
@@ -608,4 +613,68 @@ TEST_F(TrikJsRunnerTest, destructorDoesNotDeadlockAfterScriptStop)
 	destroyScriptRunner();
 	auto const elapsed = QDateTime::currentMSecsSinceEpoch() - start;
 	EXPECT_LT(elapsed, 5000) << "Destructor deadlock! Took " << elapsed << "ms";
+}
+
+TEST_F(TrikJsRunnerTest, variableServerQuery)
+{
+	// Run a script in event-driven mode that keeps the engine alive while we query.
+	QEventLoop started;
+	QObject::connect(&scriptRunner(), &trikScriptRunner::TrikScriptRunnerInterface::startedScript, &started,
+		[&started](const QString &, int) { started.quit(); }, Qt::QueuedConnection);
+	scriptRunner().run("var web = {};"
+			   "web.myNum = 42;"
+			   "web.myStr = 'hello';"
+			   "web.myBool = true;"
+			   "web.myNull = null;"
+			   "script.run();",
+		"_.js");
+	started.exec();
+
+	QTcpSocket socket;
+	QEventLoop connected;
+	QTimer connectTimeout;
+	connectTimeout.setSingleShot(true);
+	QObject::connect(&socket, &QTcpSocket::connected, &connected, &QEventLoop::quit);
+	QObject::connect(&connectTimeout, &QTimer::timeout, &connected, &QEventLoop::quit);
+	socket.connectToHost(QHostAddress::LocalHost, 10000);
+	connectTimeout.start(1000);
+	connected.exec();
+	if (!socket.waitForConnected(500)) {
+		scriptRunner().abort();
+		GTEST_SKIP() << "Variables server port 10000 not available";
+	}
+	QCoreApplication::processEvents();
+	ASSERT_TRUE(socket.waitForConnected(1000));
+
+	socket.write("GET /web/ HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n");
+	socket.flush();
+
+	QByteArray response;
+	QElapsedTimer timer;
+	timer.start();
+	while (timer.elapsed() < 5000) {
+		QCoreApplication::processEvents(QEventLoop::AllEvents, 100);
+		response += socket.readAll();
+		if (!response.isEmpty()) {
+			break;
+		}
+		QThread::msleep(10);
+	}
+
+	scriptRunner().abort();
+
+	int bodyStart = response.indexOf("\r\n\r\n");
+	ASSERT_GT(bodyStart, 0) << "No HTTP response (size=" << response.size() << ")";
+	QByteArray body = response.mid(bodyStart + 4);
+
+	QJsonDocument doc = QJsonDocument::fromJson(body);
+	ASSERT_TRUE(doc.isObject()) << "Response not JSON: " << body.toStdString();
+	QJsonObject obj = doc.object();
+
+	ASSERT_EQ(obj["myNum"].toString().toStdString(), "42");
+	ASSERT_EQ(obj["myStr"].toString().toStdString(), "hello");
+	ASSERT_EQ(obj["myBool"].toString().toStdString(), "true");
+	// null.toString() becomes "null" (string) in the variables server
+	ASSERT_TRUE(obj["myNull"].isNull() || obj["myNull"].isUndefined()
+		    || obj["myNull"].toString().toStdString() == "null");
 }

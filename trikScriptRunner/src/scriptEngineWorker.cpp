@@ -20,6 +20,7 @@
 #else
 #	include <QtQml/QJSEngine>
 #	include <QtQml/QJSValueIterator>
+using ScriptValueIterator = QJSValueIterator;
 #	include <QtQml/QQmlEngine>
 #endif
 
@@ -236,7 +237,6 @@ void ScriptEngineWorker::stopScript()
 	}
 
 	if (mState == ready) {
-		QLOG_WARN() << "ScriptEngineWorker: stopScript called while state is ready (nothing to stop)";
 		return;
 	}
 
