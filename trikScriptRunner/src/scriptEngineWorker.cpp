@@ -147,7 +147,7 @@ static ScriptValue printFn(ScriptValue /*thisObj*/, const QVector<ScriptValue> &
 		result.append(arg.toString());
 	}
 	auto *engine = ScriptEngineWorker::currentEngineForThread();
-if (engine) {
+	if (engine) {
 		auto scriptVal = engine->globalObject().property("script");
 		if (auto script = qobject_cast<TrikScriptControlInterface *>(scriptVal.toQObject())) {
 			result.append('\n');
@@ -582,13 +582,17 @@ ScriptEngine *ScriptEngineWorker::createScriptEngine(bool supportThreads)
 	engine->globalObject().setProperty("__trikW", engine->newQObject(this));
 
 	if (mMailbox) {
+#ifdef TRIK_NOQSCRIPT
 		QQmlEngine::setObjectOwnership(mMailbox, QQmlEngine::CppOwnership);
+#endif
 		engine->globalObject().setProperty("mailbox", engine->newQObject(mMailbox));
 	}
 
 	if (mBrick) {
 		if (auto gamepad = mBrick->gamepad()) {
+#ifdef TRIK_NOQSCRIPT
 			QQmlEngine::setObjectOwnership(gamepad, QQmlEngine::CppOwnership);
+#endif
 			engine->globalObject().setProperty("gamepad", engine->newQObject(gamepad));
 		}
 	}
