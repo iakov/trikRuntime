@@ -567,6 +567,8 @@ ScriptEngine *ScriptEngineWorker::createScriptEngine(bool supportThreads)
 	if (mBrick) {
 		QQmlEngine::setObjectOwnership(mBrick, QQmlEngine::CppOwnership);
 	}
+	// Prevent QJSEngine from deleting mScriptControl — ScriptEngineWorker owns it.
+	QQmlEngine::setObjectOwnership(mScriptControl, QQmlEngine::CppOwnership);
 #endif
 	{
 		QMutexLocker locker(&mScriptEnginesMutex);
@@ -579,11 +581,13 @@ ScriptEngine *ScriptEngineWorker::createScriptEngine(bool supportThreads)
 	engine->globalObject().setProperty("__trikW", engine->newQObject(this));
 
 	if (mMailbox) {
+		QQmlEngine::setObjectOwnership(mMailbox, QQmlEngine::CppOwnership);
 		engine->globalObject().setProperty("mailbox", engine->newQObject(mMailbox));
 	}
 
 	if (mBrick) {
 		if (auto gamepad = mBrick->gamepad()) {
+			QQmlEngine::setObjectOwnership(gamepad, QQmlEngine::CppOwnership);
 			engine->globalObject().setProperty("gamepad", engine->newQObject(gamepad));
 		}
 	}
