@@ -18,7 +18,13 @@
 #include <QtCore/QDateTime>
 #include <QtCore/QRandomGenerator>
 #include <QtCore/QTimer>
-#include <QScriptValueIterator>
+#ifndef TRIK_NOQSCRIPT
+#	include <QScriptValueIterator>
+using ScriptValueIterator = QScriptValueIterator;
+#else
+#	include <QJSValueIterator>
+using ScriptValueIterator = QJSValueIterator;
+#endif
 #include <QJsonObject>
 
 #include "threading.h"
@@ -50,6 +56,7 @@ void ScriptThread::run()
 	QEventLoop loop;
 	connect(this, &ScriptThread::stopRunning, &loop, &QEventLoop::quit, Qt::DirectConnection);
 
+#ifndef TRIK_NOQSCRIPT
 	// If killThread() → abort() was called before run() entered evaluation,
 	// mAborted is set but isEvaluating() was false, so abortEvaluation()
 	// was never called on the engine. Check preemptively so the engine
@@ -80,7 +87,25 @@ void ScriptThread::run()
 			}
 			QLOG_ERROR() << "[ScriptRunner] Script error:" << message << "at line" << line;
 		}
-	} else if (mThreading.inEventDrivenMode()) {
+	}
+#else
+	if (mAborted.loadRelaxed()) {
+		mError = tr("Script aborted before evaluation");
+		QLOG_INFO() << "[ScriptRunner] Script aborted before evaluation";
+	}
+
+	{
+		const auto result = mEngine->evaluate(mScript);
+		if (result.isError()) {
+			if (!mAborted.loadRelaxed()) {
+				mError = result.toString();
+				QLOG_ERROR() << "[ScriptRunner] Script error:" << mError;
+			}
+		}
+	}
+#endif
+
+	if (mError.isEmpty() && mThreading.inEventDrivenMode()) {
 		// Poll inEventDrivenMode so the loop exits promptly when stopScript()
 		// → reset() sets mInEventDrivenMode=false, even if the stopRunning
 		// signal-to-signal chain is not delivered across threads.
@@ -115,6 +140,7 @@ void ScriptThread::abort()
 	if (mEvaluationFinished.loadRelaxed()) {
 		// Demoted to DEBUG — fires on every normal abort/restart cycle.
 		QLOG_DEBUG() << "ScriptThread::abort() called but evaluation already finished for thread" << mId;
+#ifndef TRIK_NOQSCRIPT
 	} else {
 		// Queue abortEvaluation() to run on this thread's event loop via
 		// processEvents during evaluate(). Use mEngine as target: it was
@@ -129,6 +155,13 @@ void ScriptThread::abort()
 			}
 		}, Qt::QueuedConnection);
 	}
+#else
+	} else {
+		// QJSEngine has no abortEvaluation; evaluate() completes synchronously
+		// on the script thread. Signal the event loop to quit instead.
+		Q_EMIT stopRunning();
+	}
+#endif
 
 	Q_EMIT stopRunning();
 }
@@ -145,13 +178,17 @@ QString ScriptThread::error() const
 
 bool ScriptThread::isEvaluating() const
 {
+#ifndef TRIK_NOQSCRIPT
 	return mEngine && mEngine->isEvaluating();
+#else
+	return mEngine && !mEvaluationFinished.loadRelaxed();
+#endif
 }
 
 void ScriptThread::onGetVariables(const QString &propertyName)
 {
 	if (mEngine != nullptr) {
-		QScriptValueIterator it(mEngine->globalObject().property(propertyName));
+		ScriptValueIterator it(mEngine->globalObject().property(propertyName));
 		QJsonObject json;
 		while (it.hasNext()) {
 			it.next();

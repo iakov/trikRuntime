@@ -52,8 +52,9 @@ void Threading::startMainThread(const QString &script)
 	startThread(mMainThreadName, e, needCallMain ? script + "\nmain();" : script);
 }
 
-void Threading::startThread(const QScriptValue &threadId, const QScriptValue &function)
+void Threading::startThread(const ScriptValue &threadId, const ScriptValue &function)
 {
+#ifndef TRIK_NOQSCRIPT
 	// Check if the calling engine is a Python engine — Python threading is not supported.
 	// PythonQt's interpreter is not re-entrant and not thread-safe for concurrent evaluation.
 	auto *engine = function.engine();
@@ -66,6 +67,10 @@ void Threading::startThread(const QScriptValue &threadId, const QScriptValue &fu
 		}
 		return;
 	}
+#else
+	// QJSValue has no engine() accessor; use thread-local engine.
+	auto *engine = ScriptEngineWorker::currentEngineForThread();
+#endif
 
 	// Clone the engine for the new thread. copyRecursivelyTo copies the global
 	// object (primitives value-copied, QObjects shared, functions re-registered).
@@ -334,7 +339,7 @@ void Threading::threadFinished(const QString &id)
 	}
 }
 
-void Threading::sendMessage(const QString &threadId, const QScriptValue &message)
+void Threading::sendMessage(const QString &threadId, const ScriptValue &message)
 {
 	if (!tryLockReset()) {
 		QLOG_WARN() << "[ScriptRunner] sendMessage skipped for thread" << threadId << "due to reset";
@@ -357,7 +362,7 @@ void Threading::sendMessage(const QString &threadId, const QScriptValue &message
 	mResetMutex.unlock();
 }
 
-QScriptValue Threading::receiveMessage(bool waitForMessage)
+ScriptValue Threading::receiveMessage(bool waitForMessage)
 {
 	if (!tryLockReset()) {
 		QLOG_WARN() << "[ScriptRunner] receiveMessage skipped due to reset";
