@@ -21,6 +21,7 @@
 #include <QtCore/QFileInfo>
 #include <QtCore/QRegularExpression>
 #include <QtCore/QStringList>
+#include <QtCore/QEventLoop>
 #include <QtCore/QVariantMap>
 
 #include <QElapsedTimer>
@@ -154,8 +155,9 @@ void ScriptExecutionControl::wait(const int &milliseconds)
 	elapsed.start();
 	auto precision = 0;
 
-	// Try to send all posted events even if timer in ms is very short
-	QCoreApplication::sendPostedEvents();
+	// Try to send MetaCall events even if timer in ms is very short.
+	// Narrowed to MetaCall only to reduce re-entrancy risk.
+	QCoreApplication::sendPostedEvents(nullptr, QEvent::MetaCall);
 	auto diff = milliseconds - elapsed.elapsed();
 	if (diff <= precision) {
 		return;
@@ -298,12 +300,29 @@ void ScriptExecutionControl::system(const QString &command, bool synchronously)
 #endif
 
 	if (!synchronously) {
-		auto args = QStringList {"-c", command};
-		QLOG_INFO() << "Running: " << "sh" << args;
-		QProcess::startDetached("sh", args);
+		QLOG_INFO() << "Running: " << "sh -c" << command;
+		// Marshaled to pool's owner thread — start() asserts owner thread.
+		QMetaObject::invokeMethod(&mAsyncProcessPool,
+			[this, command]() { mAsyncProcessPool.start(QStringList {"sh", "-c", command}); });
 	} else {
 		QLOG_INFO() << "Running synchronously: " << command;
-		auto rc = ::system(command.toStdString().c_str());
+		QProcess process;
+		QEventLoop loop;
+		// QProcess::finished is overloaded in Qt5 — use static_cast to disambiguate
+		QObject::connect(&process,
+			static_cast<void (QProcess::*)(int, QProcess::ExitStatus)>(&QProcess::finished), &loop,
+			&QEventLoop::quit);
+		QObject::connect(this, &ScriptExecutionControl::stopWaiting, &loop, &QEventLoop::quit);
+		process.start("sh", QStringList {"-c", command});
+		if (process.state() == QProcess::Running || process.state() == QProcess::Starting) {
+			loop.exec();
+		}
+		if (process.state() == QProcess::Running) {
+			QLOG_INFO() << "Abort during synchronous system(), killing process";
+			process.kill();
+			process.waitForFinished(2000);
+		}
+		auto rc = process.exitCode();
 		QLOG_INFO() << "System result code: " << rc;
 	}
 }
