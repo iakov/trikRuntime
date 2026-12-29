@@ -177,7 +177,7 @@ TEST_F(TrikJsRunnerTest, syntaxErrorCheck)
 TEST_F(TrikJsRunnerTest, AbortWhileTrueCheck)
 {
 	QTimer t;
-	t.setInterval(1000);
+	t.setInterval(3000);
 	t.setSingleShot(true);
 	using trikScriptRunner::TrikScriptRunnerInterface;
 	QObject::connect(&scriptRunner(), &TrikScriptRunnerInterface::startedScript, &t,

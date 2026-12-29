@@ -147,7 +147,7 @@ static ScriptValue printFn(ScriptValue /*thisObj*/, const QVector<ScriptValue> &
 		result.append(arg.toString());
 	}
 	auto *engine = ScriptEngineWorker::currentEngineForThread();
-	if (engine) {
+if (engine) {
 		auto scriptVal = engine->globalObject().property("script");
 		if (auto script = qobject_cast<TrikScriptControlInterface *>(scriptVal.toQObject())) {
 			result.append('\n');
@@ -158,6 +158,7 @@ static ScriptValue printFn(ScriptValue /*thisObj*/, const QVector<ScriptValue> &
 	}
 	return ScriptValue();
 }
+
 #endif // TRIK_NOQSCRIPT
 
 #ifdef TRIK_NOQSCRIPT
@@ -700,7 +701,7 @@ QJSValue ScriptEngineWorker::__trikDispatch(const QString &name, const QJSValue 
 	const int len = argsVal.property("length").toInt32();
 #else
 	const int len = argsVal.property("length").toInt();
-	{
+	if (!sEngineForThread) {
 		QMutexLocker scriptEnginesLocker(&mScriptEnginesMutex);
 		sEngineForThread = mScriptEngines.value(QThread::currentThreadId());
 	}

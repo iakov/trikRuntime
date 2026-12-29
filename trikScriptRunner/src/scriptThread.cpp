@@ -14,6 +14,8 @@
 
 #include "scriptThread.h"
 
+#include "scriptEngineWorker.h"
+
 #include <QtCore/QEventLoop>
 #include <QtCore/QDateTime>
 #include <QtCore/QRandomGenerator>
@@ -94,6 +96,12 @@ void ScriptThread::run()
 		QLOG_INFO() << "[ScriptRunner] Script aborted before evaluation";
 	}
 
+	// Set thread-local engine reference so builtin functions (print, etc.)
+	// can find the engine via currentEngineForThread(). The engine was created
+	// on the worker thread where sEngineForThread was set, but after
+	// moveToThread(this) the new thread's thread-local is still null.
+	ScriptEngineWorker::sEngineForThread = mEngine.data();
+
 	{
 		const auto result = mEngine->evaluate(mScript);
 		if (result.isError()) {
@@ -103,6 +111,8 @@ void ScriptThread::run()
 			}
 		}
 	}
+
+	ScriptEngineWorker::sEngineForThread = nullptr;
 #endif
 
 	if (mError.isEmpty() && mThreading.inEventDrivenMode()) {
@@ -157,9 +167,25 @@ void ScriptThread::abort()
 	}
 #else
 	} else {
-		// QJSEngine has no abortEvaluation; evaluate() completes synchronously
-		// on the script thread. Signal the event loop to quit instead.
-		Q_EMIT stopRunning();
+		// QJSEngine: setInterrupted(true) causes the next JS bytecode instruction
+		// to abort evaluation. This works for tight loops (each iteration checks
+		// the interrupt flag at the op_loop back-edge).
+		if (mEngine) {
+			mEngine->setInterrupted(true);
+		}
+
+		// If setInterrupted doesn't stop evaluation (e.g. stuck in C++ code),
+		// request thread termination as a last resort.
+		QTimer::singleShot(2000, this, [this]() {
+			if (mEvaluationFinished.loadRelaxed()) {
+				return;
+			}
+			QLOG_WARN() << "ScriptThread abort: engine not stopped after 2s, terminating thread";
+			QThread::msleep(100);  // give one more chance
+			if (!mEvaluationFinished.loadRelaxed()) {
+				requestInterruption();
+			}
+		});
 	}
 #endif
 

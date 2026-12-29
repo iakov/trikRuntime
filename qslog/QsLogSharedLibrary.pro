@@ -3,6 +3,10 @@ DEFINES += QSLOG_IS_SHARED_LIBRARY
 
 include(qslog/QsLogSharedLibrary.pro)
 
+# Override OBJECTS_DIR/MOC_DIR from submodule (points to source tree) to build dir
+OBJECTS_DIR = $$OUT_PWD/qslog/build-QsLogShared/obj
+MOC_DIR = $$OUT_PWD/qslog/build-QsLogShared/moc
+
 #override target for backward compatibility
 TARGET = trikRuntimeQsLog
 #do not add a version major number to a name of dll

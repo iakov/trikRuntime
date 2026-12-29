@@ -136,7 +136,7 @@ public Q_SLOTS:
 #ifndef TRIK_NOQSCRIPT
 	QScriptValue __trikDispatch(const QString &name, const QScriptValue &args);
 #else
-	QJSValue __trikDispatch(const QString &name, const QJSValue &args);
+	Q_INVOKABLE QJSValue __trikDispatch(const QString &name, const QJSValue &args);
 #endif
 
 	/// Runs a command in a `current` context. Permits to run a script line by line.

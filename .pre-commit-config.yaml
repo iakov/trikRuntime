@@ -1,0 +1,62 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-symlinks
+        exclude: ^trikControl/configs/
+      - id: check-case-conflict
+
+  - repo: local
+    hooks:
+      - id: no-garbage-files
+        name: Check for garbage files
+        entry: >
+          bash -c '
+          GARBAGE_PATTERNS=( "^build-" "^\.omo/" "^\.tmp/" ".*\.deb$" ".*\.log$" ".*\.so(\.[0-9]+)*$" ".*\.a$" ".*\.dylib$" "moc_predefs\.h$" "moc_.*\.cpp\.json$" ".*_metatypes\.json$" ".*\.qmltypes$" ".*_qmltyperegistrations\.cpp$" );
+          has_garbage=false;
+          while IFS= read -r file; do
+            for pattern in "${GARBAGE_PATTERNS[@]}"; do
+              if [[ "$file" =~ $pattern ]]; then
+                echo "GARBAGE: $file";
+                has_garbage=true;
+              fi;
+            done;
+          done < <(git diff --cached --name-only);
+          if $has_garbage; then echo ""; echo "Commit blocked -- run: git reset HEAD <file>"; exit 1; fi;
+          echo "pre-commit: no garbage files";
+          build_dirs=$(find . -maxdepth 2 -type d -name "build-*" 2>/dev/null);
+          if [ -n "$build_dirs" ]; then
+            for dir in $build_dirs; do
+              dir="${dir#./}";
+              if ! git check-ignore "$dir" >/dev/null 2>&1; then
+                echo "WARNING: Build directory $dir/ is NOT in .gitignore";
+              fi;
+            done;
+          fi
+          '
+        language: system
+        stages: [pre-commit]
+      - id: clang-format
+        name: clang-format
+        entry: >
+          bash -c '
+          failed=0;
+          for f in "$@"; do
+            if [ ! -f "$f" ]; then continue; fi;
+            staged=$(git show :"$f" 2>/dev/null || cat "$f");
+            formatted=$(echo "$staged" | clang-format --style=file);
+            if ! diff -q <(echo "$staged") <(echo "$formatted") >/dev/null 2>&1; then
+              echo ":: $f -- needs formatting";
+              failed=1;
+            fi;
+          done;
+          exit $failed
+          ' -
+        language: system
+        files: \.(cpp|h|hpp|c|cc|cxx|hxx)$
