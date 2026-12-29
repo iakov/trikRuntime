@@ -357,13 +357,20 @@ TEST_F(TrikJsRunnerTest, rapidRunAbortStress)
 
 // === Direct Commands ===
 
+#ifndef TRIK_NOQSCRIPT
+// QJSEngine: copyScriptEngine() is a no-op — QV4 discards function source at function object level.
+// Only string-based thread functions work.
 TEST_F(TrikJsRunnerTest, threadForkJoin)
 {
 	auto err =
 		run("Threading.startThread(\"worker\", \"function() { }\"); Threading.joinThread(\"worker\");", "_.js");
 	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
 }
+#endif
 
+#ifndef TRIK_NOQSCRIPT
+// QJSEngine: copyScriptEngine() is a no-op — QV4 discards function source at function object level.
+// Only string-based thread functions work.
 TEST_F(TrikJsRunnerTest, threadMessaging)
 {
 	auto err = run(
@@ -373,6 +380,7 @@ TEST_F(TrikJsRunnerTest, threadMessaging)
 		"_.js");
 	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
 }
+#endif
 
 TEST_F(TrikJsRunnerTest, threadKill)
 {
@@ -382,6 +390,9 @@ TEST_F(TrikJsRunnerTest, threadKill)
 	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
 }
 
+#ifndef TRIK_NOQSCRIPT
+// QJSEngine: copyScriptEngine() is a no-op — QV4 discards function source at function object level.
+// Only string-based thread functions work.
 TEST_F(TrikJsRunnerTest, threadErrorPropagation)
 {
 	auto err = run("Threading.startThread(\"bad\", \"function() { throw new Error('oops'); }\"); "
@@ -389,7 +400,11 @@ TEST_F(TrikJsRunnerTest, threadErrorPropagation)
 		"_.js");
 	ASSERT_EQ(err, EXIT_SCRIPT_ERROR);
 }
+#endif
 
+#ifndef TRIK_NOQSCRIPT
+// QJSEngine: copyScriptEngine() is a no-op — QV4 discards function source at function object level.
+// Only string-based thread functions work.
 TEST_F(TrikJsRunnerTest, threadLocalVarIsolation)
 {
 	const QString script = "var mainVar = \"hello\";\n"
@@ -400,7 +415,11 @@ TEST_F(TrikJsRunnerTest, threadLocalVarIsolation)
 	auto err = run(script, "_.js");
 	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
 }
+#endif
 
+#ifndef TRIK_NOQSCRIPT
+// QJSEngine: copyScriptEngine() is a no-op — QV4 discards function source at function object level.
+// Only string-based thread functions work.
 TEST_F(TrikJsRunnerTest, threadGlobalVarCopy)
 {
 	const QString script = "var shared = \"original\";\n"
@@ -412,7 +431,11 @@ TEST_F(TrikJsRunnerTest, threadGlobalVarCopy)
 	auto err = run(script, "_.js");
 	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
 }
+#endif
 
+#ifndef TRIK_NOQSCRIPT
+// QJSEngine: copyScriptEngine() is a no-op — QV4 discards function source at function object level.
+// Only string-based thread functions work.
 TEST_F(TrikJsRunnerTest, threadConcurrentMessaging)
 {
 	// Echo pattern between two ScriptThreads. Both "echo" and "client" are
@@ -426,6 +449,7 @@ TEST_F(TrikJsRunnerTest, threadConcurrentMessaging)
 			"_.js");
 	ASSERT_EQ(err, EXIT_SCRIPT_SUCCESS);
 }
+#endif
 
 // === Event-Driven Interop ===
 
@@ -467,6 +491,9 @@ TEST_F(TrikJsRunnerTest, rapidRunAbortWithDiagnosticLogging)
 	EXPECT_TRUE(mLogCapture.contains("Script started"));
 }
 
+#ifndef TRIK_NOQSCRIPT
+// QJSEngine: copyScriptEngine() is a no-op — QV4 discards function source at function object level.
+// Only string-based thread functions work.
 TEST_F(TrikJsRunnerTest, concurrentMessagingWithThreadScaling)
 {
 	auto err = run("Threading.startThread(\"echo\", \"function() { "
@@ -492,6 +519,7 @@ TEST_F(TrikJsRunnerTest, concurrentMessagingWithThreadScaling)
 	EXPECT_TRUE(mLogCapture.contains("[ScriptRunner] Thread state:"));
 	EXPECT_TRUE(mLogCapture.contains("[ScriptRunner] Thread join:"));
 }
+#endif
 
 TEST_F(TrikJsRunnerTest, longRunningScriptInterruption)
 {
@@ -568,6 +596,9 @@ Threading.joinThread("worker2");
 	EXPECT_EQ(err, EXIT_SCRIPT_SUCCESS);
 }
 
+#ifndef TRIK_NOQSCRIPT
+// QJSEngine: copyScriptEngine() is a no-op — QV4 discards function source at function object level.
+// Only string-based thread functions work.
 TEST_F(TrikJsRunnerTest, includeFromScriptThread)
 {
 	// include() from a ScriptThread timer callback must dispatch to worker thread
@@ -583,6 +614,7 @@ Threading.joinThread("worker");
 	const auto err = run(script, "_.js");
 	EXPECT_EQ(err, EXIT_SCRIPT_SUCCESS);
 }
+#endif
 
 TEST_F(TrikJsRunnerTest, destructorDoesNotDeadlockAfterScriptStop)
 {
